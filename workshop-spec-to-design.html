@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop · spec → design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<link rel="stylesheet" href="workshop-deck.css">
+<script src="deck-stage.js"></script>
+<style>
+.pipe{display:flex;align-items:stretch;gap:0;flex:1;margin-top:20px;}
+.pipe .node{flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column;gap:12px;justify-content:center;}
+.pipe .node .nt{font-family:var(--mono);font-size:19px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);}
+.pipe .node .nh{font-size:30px;font-weight:800;color:var(--w);line-height:1.1;}
+.pipe .node .nd{font-size:21px;color:var(--w2);font-weight:300;line-height:1.4;}
+.pipe .node.a{border-color:rgba(99,85,245,.35);} .pipe .node.a .nt{color:var(--ink2);}
+.pipe .node.b{border-color:rgba(0,212,160,.32);} .pipe .node.b .nt{color:var(--teal);}
+.pipe .arr{display:flex;align-items:center;justify-content:center;color:var(--ink2);font-size:38px;padding:0 18px;flex:0 0 auto;}
+.map-row{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:baseline;padding:15px 0;border-top:1px solid var(--line);}
+.map-row:first-child{border-top:none;}
+.map-row .ml{font-family:var(--mono);font-size:23px;color:var(--ink2);letter-spacing:.04em;}
+.map-row .mv{font-size:24px;color:var(--w2);font-weight:300;line-height:1.4;}
+.map-row .mv strong{color:var(--w);font-weight:500;}
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <section class="cover" data-label="פתיחה · spec→design">
+    <div class="brand"><span class="orb"></span><span>Claude Code · Workshop</span></div>
+    <div class="sec-tag">Section 05</div>
+    <div class="kicker">My workflow · spec → design</div>
+    <h1 class="hero">spec <em>→</em> design<em>.</em></h1>
+    <div class="cover-lede">מ-<strong>PRD</strong> למסכים. סקיל ה-<strong>pm</strong> מנתח את המסמך, וסקיל ה-<strong>מעצב</strong> מייצר ממנו פיצ'רים ומסכים.</div>
+  </section>
+
+  <section data-label="הרעיון">
+    <div class="eyebrow">הרעיון</div>
+    <h1 class="title-sm">ממסמך <em>— למסכים.</em></h1>
+    <div class="pipe">
+      <div class="node a"><div class="nt">PRD</div><div class="nh">מסמך</div><div class="nd">דרישות, הקשר, מטרות.</div></div>
+      <div class="arr">←</div>
+      <div class="node"><div class="nt">pm skill</div><div class="nh">ניתוח</div><div class="nd">הופך טקסט למשימה ברורה.</div></div>
+      <div class="arr">←</div>
+      <div class="node b"><div class="nt">designer skill</div><div class="nh">מסכים</div><div class="nd">פיצ'רים וקונספטים.</div></div>
+    </div>
+  </section>
+
+  <section data-label="pm-skill">
+    <div class="eyebrow"><span class="n">01</span> סקיל ה-pm</div>
+    <h1 class="title-sm">בונים <em>pm skill</em> שמנתח את המסמך.</h1>
+    <div class="lede" style="margin-bottom:8px">אותם <strong>6 אלמנטים</strong> — הפעם במשקפי מנהל מוצר:</div>
+    <div>
+      <div class="map-row"><div class="ml">Purpose</div><div class="mv">לנתח PRD ולהפוך אותו ל<strong>משימה ברורה</strong>.</div></div>
+      <div class="map-row"><div class="ml">Triggers</div><div class="mv">כשאני נותן מסמך / spec לניתוח.</div></div>
+      <div class="map-row"><div class="ml">Method</div><div class="mv">RICE · JTBD · פלייבוקים של מוצר.</div></div>
+      <div class="map-row"><div class="ml">Org Context</div><div class="mv">OKRs, החלטות עבר, הקוד.</div></div>
+      <div class="map-row"><div class="ml">Output</div><div class="mv">specs, החלטות, briefs.</div></div>
+      <div class="map-row"><div class="ml">MCP &amp; Tools</div><div class="mv">JIRA · Mixpanel · Slack.</div></div>
+    </div>
+  </section>
+
+  <section data-label="designer-skill-prd">
+    <div class="eyebrow"><span class="n">02</span> עיקר העבודה</div>
+    <h1 class="title-sm">מול <em>סקיל המעצב</em> — מ-PRD למסכים.</h1>
+    <div class="lede">רוב העבודה היא מול <strong>המעצב שיצרתי</strong> (skill designer). הוא יודע לקחת את המסמך — ולייצר ממנו <strong>מסכים ופיצ'רים</strong> במידת הצורך, לפי ה-PRD. אותו סקיל מ-Section 03, עכשיו בעבודה אמיתית.</div>
+  </section>
+
+  <section data-label="ישירות-מ-PRD">
+    <div class="eyebrow"><span class="n">03</span> מתנסים</div>
+    <h1 class="title-sm">בונים פיצ'רים <em>ישירות מטקסט PRD.</em></h1>
+    <div class="lede">לאחר מכן מתנסים בבנייה של פיצ'רים ומסכים <strong>ישירות מתוך הטקסט</strong> של ה-PRD — בלי תיווך, כדי לראות עד כמה רחוק אפשר להגיע מהמסמך עצמו.</div>
+  </section>
+
+  <section data-label="2-קונספטים">
+    <div class="eyebrow"><span class="n">04</span> המלצה חמה</div>
+    <h1 class="title-sm">תייצרו <em>2 קונספטים</em> — בסביבות שונות.</h1>
+    <div class="versus">
+      <div class="card accent"><div class="cn">CONCEPT A</div><div class="ct">סביבה אחת</div><div class="cd">כיוון, שפה ומבנה אחד.</div></div>
+      <div class="card teal"><div class="cn">CONCEPT B</div><div class="ct">סביבה שנייה</div><div class="cd">כיוון אחר לגמרי — להשוות ולבחור.</div></div>
+    </div>
+  </section>
+
+  <section data-label="שיפור-UI">
+    <div class="eyebrow"><span class="n">05</span> לבסוף</div>
+    <h1 class="title-sm">משפרים את כל ה-UI <em>בהתאם לדיזיין.</em></h1>
+    <div class="lede">ולבסוף משפרים את כל ה-UI כך שיתאים לדיזיין — עם <strong>דגש על מסך פרטי הקייס</strong> שהוספנו לפרויקט בלי שעשינו בו תיקונים מוקדמים. שם משלימים את הליטוש.</div>
+  </section>
+
+  <section class="cover" data-label="סיום">
+    <div class="kicker">spec → design · סיכום</div>
+    <h1 class="title-sm">PRD נכנס. <em>מסכים יוצאים.</em></h1>
+    <div class="cover-lede">pm skill מנתח · designer skill מייצר · שני קונספטים · ליטוש סופי בהתאם לדיזיין.</div>
+    <div class="footer"><span>Daniel Boaron · Design&nbsp;AI</span><span>Section 05 · spec → design</span></div>
+  </section>
+
+</deck-stage>
+<script src="workshop-bridge.js"></script>
+</body>
+</html>

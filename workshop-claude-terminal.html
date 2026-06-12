@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop · טרמינל · git · פקודות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<script src="deck-stage.js"></script>
+<style>
+/* ===== merged-workshop base: section is a bare full-bleed box; .ds-wrap owns layout ===== */
+deck-stage section.ds-slide{padding:0;display:block;}
+.ds-wrap{position:relative;width:100%;height:100%;box-sizing:border-box;padding:100px;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);}
+/* workshop cover / close */
+.ws-cover{justify-content:center;}
+.ws-cover .brand{position:absolute;top:80px;right:100px;font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:14px;}
+.ws-cover .brand .orb{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 22px var(--ink);}
+.ws-cover .stamp{position:absolute;top:80px;left:100px;font-family:var(--mono);font-size:20px;color:var(--w3);letter-spacing:.1em;}
+.ws-cover h1.hero{margin:24px 0 40px;}
+.ws-close{justify-content:center;}
+/* chapter cover with the Claude Code welcome image */
+.ws-cc-cover{align-items:center;justify-content:center;text-align:center;}
+.ws-cc-cover .kicker{justify-content:center;margin-bottom:34px;}
+.ws-cc-cover .kicker::before{display:none;}
+.ws-cc-cover .cc-frame{width:100%;max-width:1060px;border-radius:22px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 50px 120px rgba(0,0,0,.65);line-height:0;}
+.ws-cc-cover .cc-frame img{display:block;width:100%;height:auto;}
+.ws-cc-cover .cc-lede{margin-top:38px;font-size:32px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1100px;}
+.ws-cc-cover .cc-lede strong{color:var(--w);font-weight:500;}
+/* section-2 extras (folders / plugins / health) */
+.wsx h1.title-sm{margin-bottom:40px;}
+.wsx-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;align-content:start;}
+.wsx-grid.cols3{grid-template-columns:repeat(3,1fr);}
+.wsx-card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:40px 38px;display:flex;flex-direction:column;gap:18px;}
+.wsx-card .h{font-family:var(--mono);font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:center;gap:14px;}
+.wsx-card .h .n{color:var(--w3);}
+.wsx-card p{font-size:26px;line-height:1.5;color:var(--w2);font-weight:300;}
+.wsx-card p strong{color:var(--w);font-weight:500;}
+.wsx-list{list-style:none;display:flex;flex-direction:column;gap:14px;}
+.wsx-list li{font-size:25px;line-height:1.45;color:var(--w2);display:flex;gap:14px;align-items:baseline;}
+.wsx-list li::before{content:"\203A";color:var(--ink2);font-family:var(--mono);}
+.wsx code,.wsx-card code,.wsx-list code{font-family:var(--mono);background:var(--bg3);border:1px solid var(--line);padding:2px 10px;border-radius:6px;color:var(--teal);font-size:.86em;direction:ltr;display:inline-block;}
+
+/* ===== m2-01-terminal.html (scoped d1) ===== */
+
+.d1 .s-cover{justify-content:center;padding:140px 160px;position:relative;overflow:hidden;}
+.d1 .s-cover .brand{position:absolute;top:80px;right:160px;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:14px;}
+.d1 .s-cover .brand .orb{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 22px var(--ink);}
+.d1 .s-cover .stamp{position:absolute;top:80px;left:160px;font-family:var(--mono);font-size:24px;color:var(--w3);letter-spacing:.1em;}
+.d1 .s-cover .lesson-tag{font-family:var(--mono);font-size:26px;color:var(--ink2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:32px;display:flex;align-items:center;gap:16px;}
+.d1 .s-cover .lesson-tag::before{content:"";width:56px;height:2px;background:var(--ink);}
+.d1 .s-cover h1.hero{margin-bottom:48px;font-size:148px;}
+.d1 .s-cover .cover-lede{font-size:38px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1300px;}
+.d1 .s-cover .cover-lede strong{color:var(--w);font-weight:500;}
+.d1 .s-cover .cover-lede code{font-family:var(--mono);background:var(--bg2);border:1px solid var(--line);padding:4px 12px;border-radius:6px;color:var(--teal);font-size:30px;}
+.d1 .s-cover .meta{position:absolute;bottom:80px;right:160px;left:160px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.1em;padding-top:32px;border-top:1px solid var(--line);}
+
+.d1 .s-why .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1;margin-top:32px;}
+.d1 .why-card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:44px 40px;display:flex;flex-direction:column;gap:20px;}
+.d1 .why-card.a{border-color:rgba(99,85,245,.3);}
+.d1 .why-card.b{border-color:rgba(0,212,160,.3);}
+.d1 .why-card.c{border-color:rgba(240,165,0,.3);}
+.d1 .why-card .wh-n{font-family:var(--mono);font-size:22px;letter-spacing:.12em;font-weight:600;}
+.d1 .why-card.a .wh-n{color:var(--ink2);}
+.d1 .why-card.b .wh-n{color:var(--teal);}
+.d1 .why-card.c .wh-n{color:var(--amber);}
+.d1 .why-card .wh-t{font-size:36px;font-weight:800;line-height:1.05;letter-spacing:-.02em;color:var(--w);}
+.d1 .why-card .wh-d{font-size:24px;line-height:1.5;color:var(--w2);font-weight:300;}
+.d1 .why-card .wh-d strong{color:var(--w);font-weight:500;}
+.d1 .why-card .wh-ex{margin-top:auto;padding:16px 20px;background:var(--bg3);border-radius:10px;font-family:var(--mono);font-size:20px;color:var(--w);line-height:1.5;direction:ltr;text-align:left;}
+.d1 .why-card .wh-ex .c{color:#4a4a5e;}
+.d1 .why-card .wh-ex .k{color:var(--teal);}
+
+.d1 .s-what .what-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;flex:1;margin-top:32px;align-items:stretch;}
+.d1 .terminal-demo{
+  background:#04040a;border:1px solid var(--line);border-radius:16px;
+  padding:0;overflow:hidden;display:flex;flex-direction:column;
+}
+.d1 .terminal-chrome{
+  background:#1a1a2e;padding:12px 18px;display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid var(--line);
+}
+.d1 .terminal-chrome .dot{width:12px;height:12px;border-radius:50%;}
+.d1 .terminal-chrome .dot.r{background:#ff5f56;}
+.d1 .terminal-chrome .dot.y{background:#ffbd2e;}
+.d1 .terminal-chrome .dot.g{background:#27c93f;}
+.d1 .terminal-chrome .title{font-family:var(--mono);font-size:14px;color:var(--w3);margin-right:auto;}
+.d1 .terminal-body{
+  padding:28px 32px;font-family:var(--mono);font-size:22px;line-height:1.7;
+  color:#c4c1b8;direction:ltr;text-align:left;flex:1;
+}
+.d1 .terminal-body .prompt{color:var(--teal);}
+.d1 .terminal-body .user-cmd{color:var(--w);font-weight:500;}
+.d1 .terminal-body .output{color:var(--w2);}
+.d1 .terminal-body .dir{color:var(--ink2);}
+.d1 .terminal-body .file{color:var(--w);}
+.d1 .terminal-body .c{color:#4a4a5e;}
+.d1 .terminal-body .cursor{background:var(--teal);padding:0 4px;color:#000;animation:d1_blink 1s infinite;}
+@keyframes d1_blink{50%{opacity:0;}}
+.d1 .what-explain{display:flex;flex-direction:column;gap:22px;justify-content:center;}
+.d1 .what-explain h3{font-size:44px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.d1 .what-explain h3 em{font-style:normal;color:var(--ink2);}
+.d1 .what-explain .wh-d{font-size:26px;line-height:1.5;color:var(--w2);font-weight:300;}
+.d1 .what-explain .wh-d strong{color:var(--w);font-weight:500;}
+.d1 .what-rows{display:flex;flex-direction:column;gap:12px;}
+.d1 .what-row{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 22px;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;}
+.d1 .what-row .n{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--ink2);}
+.d1 .what-row .t{font-size:22px;color:var(--w);line-height:1.4;}
+.d1 .what-row .t strong{color:var(--w);font-weight:600;}
+
+.d1 .s-cmds .cmds-grid{display:grid;grid-template-columns:140px 1fr 1fr;gap:0;flex:1;margin-top:32px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;}
+.d1 .cmds-grid > div{padding:20px 28px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);font-size:22px;color:var(--w2);line-height:1.4;}
+.d1 .cmds-grid > div:nth-child(3n){border-left:none;}
+.d1 .cmds-grid > div:nth-last-child(-n+3){border-bottom:none;}
+.d1 .cmds-grid .head{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--w3);background:var(--bg3);font-weight:500;padding:20px 28px;}
+.d1 .cmds-grid .cmd{font-family:var(--mono);font-size:28px;color:var(--teal);font-weight:600;letter-spacing:-.01em;}
+.d1 .cmds-grid .desc{color:var(--w);font-size:22px;}
+.d1 .cmds-grid .ex{font-family:var(--mono);font-size:20px;color:var(--ink2);direction:ltr;text-align:left;}
+
+.d1 .s-cmds .warn{margin-top:24px;padding:22px 32px;background:rgba(255,107,80,.1);border:1px solid rgba(255,107,80,.3);border-radius:12px;font-size:24px;color:var(--w);line-height:1.5;display:flex;gap:20px;align-items:center;}
+.d1 .s-cmds .warn .k{font-family:var(--mono);color:var(--coral);font-size:22px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.d1 .s-cmds .warn strong{color:var(--coral);font-weight:600;}
+.d1 .s-cmds .warn code{font-family:var(--mono);background:var(--bg3);padding:2px 8px;border-radius:4px;color:var(--coral);}
+
+.d1 .s-git .git-layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;margin-top:32px;}
+.d1 .git-side{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:40px;display:flex;flex-direction:column;gap:22px;}
+.d1 .git-side.why{border-color:rgba(99,85,245,.3);}
+.d1 .git-side.cmds{border-color:rgba(0,212,160,.3);}
+.d1 .git-side .g-h{font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.d1 .git-side.why .g-h{color:var(--ink2);}
+.d1 .git-side.cmds .g-h{color:var(--teal);}
+.d1 .git-side h3{font-size:36px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.015em;}
+.d1 .git-side h3 em{font-style:normal;color:var(--ink2);}
+.d1 .git-side .g-d{font-size:23px;line-height:1.5;color:var(--w2);font-weight:300;}
+.d1 .git-side .g-d strong{color:var(--w);font-weight:500;}
+.d1 .git-flow{background:#04040a;border:1px solid var(--line);border-radius:12px;padding:24px 28px;font-family:var(--mono);font-size:21px;line-height:1.8;color:#c4c1b8;direction:ltr;text-align:left;}
+.d1 .git-flow .prompt{color:var(--teal);}
+.d1 .git-flow .cmd{color:var(--w);}
+.d1 .git-flow .arg{color:var(--amber);}
+.d1 .git-flow .c{color:#4a4a5e;}
+.d1 .git-flow .out{color:var(--w2);font-size:18px;}
+
+.d1 .s-shortcuts .sc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;flex:1;margin-top:32px;}
+.d1 .sc-card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:36px 40px;display:flex;flex-direction:column;gap:16px;}
+.d1 .sc-card.a{border-color:rgba(99,85,245,.28);}
+.d1 .sc-card.b{border-color:rgba(0,212,160,.28);}
+.d1 .sc-card.c{border-color:rgba(240,165,0,.28);}
+.d1 .sc-card.d{border-color:rgba(255,107,80,.28);}
+.d1 .sc-card .sc-key{
+  font-family:var(--mono);font-size:36px;font-weight:700;letter-spacing:-.02em;
+  padding:12px 20px;border-radius:10px;align-self:flex-start;line-height:1;
+}
+.d1 .sc-card.a .sc-key{background:rgba(99,85,245,.16);color:var(--ink2);}
+.d1 .sc-card.b .sc-key{background:rgba(0,212,160,.14);color:var(--teal);}
+.d1 .sc-card.c .sc-key{background:rgba(240,165,0,.14);color:var(--amber);}
+.d1 .sc-card.d .sc-key{background:rgba(255,107,80,.14);color:var(--coral);}
+.d1 .sc-card .sc-t{font-size:28px;font-weight:800;line-height:1.1;color:var(--w);letter-spacing:-.015em;}
+.d1 .sc-card .sc-d{font-size:22px;line-height:1.5;color:var(--w2);font-weight:300;}
+.d1 .sc-card .sc-d strong{color:var(--w);font-weight:500;}
+
+.d1 .s-install .in-flow{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1;}
+.d1 .in-step{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:40px 36px;display:flex;flex-direction:column;gap:20px;}
+.d1 .in-step.active{border-color:rgba(0,212,160,.35);}
+.d1 .in-step .in-n{font-family:var(--mono);font-size:100px;font-weight:900;line-height:.85;letter-spacing:-.04em;color:var(--w3);}
+.d1 .in-step.active .in-n{color:var(--teal);}
+.d1 .in-step .in-t{font-size:32px;font-weight:800;line-height:1.1;color:var(--w);letter-spacing:-.02em;}
+.d1 .in-step .in-d{font-size:22px;line-height:1.5;color:var(--w2);font-weight:300;}
+.d1 .in-step .in-d strong{color:var(--w);font-weight:500;}
+.d1 .in-code{background:#04040a;border:1px solid var(--line);border-radius:10px;padding:16px 22px;font-family:var(--mono);font-size:20px;line-height:1.6;color:#c4c1b8;direction:ltr;text-align:left;margin-top:auto;}
+.d1 .in-code .prompt{color:var(--teal);}
+.d1 .in-code .cmd{color:var(--w);}
+.d1 .in-code .arg{color:var(--amber);}
+.d1 .in-code .c{color:#4a4a5e;}
+
+.d1 .s-repl .rp-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;margin-top:32px;}
+.d1 .rp-mock{background:#04040a;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;}
+.d1 .rp-mock .terminal-chrome{background:#1a1a2e;padding:10px 16px;display:flex;align-items:center;gap:8px;}
+.d1 .rp-mock .dot{width:11px;height:11px;border-radius:50%;}
+.d1 .rp-mock .dot.r{background:#ff5f56;}
+.d1 .rp-mock .dot.y{background:#ffbd2e;}
+.d1 .rp-mock .dot.g{background:#27c93f;}
+.d1 .rp-mock .title{font-family:var(--mono);font-size:13px;color:var(--w3);margin-right:auto;}
+.d1 .rp-mock .rp-body{padding:24px 28px;font-family:var(--mono);font-size:18px;line-height:1.7;color:#c4c1b8;direction:ltr;text-align:left;flex:1;}
+.d1 .rp-mock .banner{color:var(--teal);font-weight:500;}
+.d1 .rp-mock .sub{color:var(--w3);}
+.d1 .rp-mock .prompt{color:var(--ink2);}
+.d1 .rp-mock .user-msg{color:var(--w);}
+.d1 .rp-mock .tool{color:var(--teal);}
+.d1 .rp-mock .file{color:var(--amber);}
+.d1 .rp-mock .resp{color:var(--w2);}
+.d1 .rp-mock .c{color:#4a4a5e;}
+.d1 .rp-explain{display:flex;flex-direction:column;gap:18px;}
+.d1 .rp-explain h3{font-size:40px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.d1 .rp-explain h3 em{font-style:normal;color:var(--ink2);}
+.d1 .rp-rows{display:flex;flex-direction:column;gap:12px;}
+.d1 .rp-row{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px 24px;display:grid;grid-template-columns:50px 1fr;gap:16px;align-items:center;}
+.d1 .rp-row .n{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--ink2);}
+.d1 .rp-row .t{font-size:22px;color:var(--w);line-height:1.4;}
+.d1 .rp-row .t strong{color:var(--w);font-weight:600;}
+.d1 .rp-row .t code{font-family:var(--mono);font-size:20px;background:var(--bg3);padding:2px 8px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+
+.d1 .s-demo-step{background:linear-gradient(180deg,rgba(0,212,160,.04) 0%,var(--bg) 60%);}
+.d1 .s-demo-step .demo-kicker{display:flex;align-items:center;gap:18px;margin-bottom:32px;}
+.d1 .demo-badge{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:.16em;padding:10px 20px;border-radius:8px;background:var(--teal);color:#02221a;text-transform:uppercase;box-shadow:0 0 40px rgba(0,212,160,.4);}
+.d1 .s-demo-step .demo-num{font-family:var(--mono);font-size:26px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;}
+.d1 .s-demo-step h1.title-sm{margin-bottom:28px;}
+.d1 .demo-split{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;}
+.d1 .demo-side-panel{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:32px 36px;display:flex;flex-direction:column;gap:18px;}
+.d1 .demo-side-panel.web{border-color:rgba(148,136,255,.3);}
+.d1 .demo-side-panel.term{border-color:rgba(0,212,160,.32);}
+.d1 .demo-side-panel .dp-h{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.d1 .demo-side-panel.web .dp-h{color:#b8b0ff;}
+.d1 .demo-side-panel.term .dp-h{color:var(--teal);}
+.d1 .demo-side-panel .dp-name{font-size:32px;font-weight:800;color:var(--w);letter-spacing:-.02em;line-height:1;}
+.d1 .dp-mockup{
+  background:#04040a;border:1px solid var(--line);border-radius:12px;
+  padding:22px 24px;font-family:var(--mono);font-size:19px;line-height:1.6;
+  color:#c4c1b8;direction:ltr;text-align:left;
+}
+.d1 .dp-mockup .prompt{color:var(--ink2);}
+.d1 .dp-mockup .user{color:var(--w);}
+.d1 .dp-mockup .tool{color:var(--teal);}
+.d1 .dp-mockup .out{color:var(--w2);}
+.d1 .dp-mockup .c{color:#4a4a5e;}
+.d1 .demo-side-panel .dp-notes{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);}
+.d1 .demo-side-panel .dp-note{font-size:21px;color:var(--w);line-height:1.4;display:flex;gap:12px;align-items:flex-start;}
+.d1 .demo-side-panel .dp-note::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:10px;flex-shrink:0;}
+.d1 .demo-side-panel.web .dp-note::before{background:#b8b0ff;}
+.d1 .demo-side-panel.term .dp-note::before{background:var(--teal);}
+.d1 .demo-side-panel .dp-note strong{color:var(--w);font-weight:600;}
+
+.d1 .s-compare .comp-table{
+  margin-top:32px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;overflow:hidden;flex:1;
+}
+.d1 .comp-table > div{padding:22px 28px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);font-size:23px;color:var(--w);line-height:1.4;display:flex;align-items:center;}
+.d1 .comp-table > div:nth-child(3n){border-left:none;}
+.d1 .comp-table > div:nth-last-child(-n+3){border-bottom:none;}
+.d1 .comp-table .head{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--w3);background:var(--bg3);font-weight:500;}
+.d1 .comp-table .head.web{color:#b8b0ff;}
+.d1 .comp-table .head.term{color:var(--teal);}
+.d1 .comp-table .lbl{color:var(--w);font-weight:500;}
+.d1 .comp-table .ok{color:var(--teal);font-family:var(--mono);font-size:22px;}
+.d1 .comp-table .mid{color:var(--amber);font-family:var(--mono);font-size:22px;}
+.d1 .comp-table .no{color:var(--w3);font-family:var(--mono);font-size:22px;}
+
+.d1 .s-gotchas .gt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;flex:1;margin-top:32px;}
+.d1 .gt-card{background:var(--bg2);border:1px solid rgba(255,107,80,.28);border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;gap:16px;}
+.d1 .gt-card .gt-h{display:flex;align-items:center;gap:18px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.d1 .gt-card .gt-n{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--coral);width:46px;height:46px;border-radius:12px;background:rgba(255,107,80,.16);display:flex;align-items:center;justify-content:center;line-height:1;}
+.d1 .gt-card .gt-title{font-family:var(--mono);font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);font-weight:500;}
+.d1 .gt-card .gt-bad{font-size:24px;line-height:1.4;color:var(--w);font-weight:500;}
+.d1 .gt-card .gt-fix{background:rgba(0,212,160,.08);border:1px solid rgba(0,212,160,.22);border-radius:12px;padding:16px 20px;margin-top:auto;display:flex;gap:14px;align-items:flex-start;}
+.d1 .gt-card .gt-fix .f-k{font-family:var(--mono);font-size:20px;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding-top:2px;}
+.d1 .gt-card .gt-fix .f-t{font-size:22px;line-height:1.45;color:var(--w);font-weight:400;}
+.d1 .gt-card .gt-fix .f-t strong{color:var(--w);font-weight:600;}
+
+.d1 .s-cheat .cs-banner{margin-top:16px;padding:20px 28px;background:var(--inkd);border:1px solid rgba(99,85,245,.3);border-radius:12px;display:flex;gap:20px;align-items:center;font-size:24px;color:var(--w);margin-bottom:24px;}
+.d1 .s-cheat .cs-banner .k{font-family:var(--mono);color:var(--ink2);font-size:22px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.d1 .s-cheat .cs-banner strong{color:var(--w);font-weight:600;}
+.d1 .s-cheat .cheat-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:18px;flex:1;}
+.d1 .cheat-card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:28px 24px;display:flex;flex-direction:column;gap:12px;}
+.d1 .cheat-card .cc-h{font-family:var(--mono);font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;}
+.d1 .cheat-card .cc-h .ic{font-size:22px;}
+.d1 .cheat-rule{font-size:20px;line-height:1.4;color:var(--w);display:flex;gap:10px;align-items:flex-start;}
+.d1 .cheat-rule::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink2);margin-top:10px;flex-shrink:0;}
+.d1 .cheat-rule code{font-family:var(--mono);font-size:18px;background:var(--bg3);padding:2px 6px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+.d1 .cheat-card.green .cc-h{color:var(--teal);}
+.d1 .cheat-card.green .cheat-rule::before{background:var(--teal);}
+.d1 .cheat-card.amber .cc-h{color:var(--amber);}
+.d1 .cheat-card.amber .cheat-rule::before{background:var(--amber);}
+.d1 .cheat-card.coral .cc-h{color:var(--coral);}
+.d1 .cheat-card.coral .cheat-rule::before{background:var(--coral);}
+
+.d1 .s-close{justify-content:center;align-items:center;text-align:center;padding:160px;}
+.d1 .s-close h1{font-size:112px;font-weight:900;line-height:1;letter-spacing:-.03em;margin-bottom:36px;max-width:1400px;}
+.d1 .s-close h1 em{font-style:normal;color:var(--ink2);}
+.d1 .s-close .cl-lede{font-size:36px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1200px;}
+.d1 .s-close .cl-next{margin-top:56px;padding:40px 56px;background:var(--bg2);border:1px solid rgba(99,85,245,.3);border-radius:20px;display:flex;gap:32px;align-items:center;max-width:1400px;}
+.d1 .s-close .cl-next .cn-arrow{font-family:var(--mono);font-size:56px;font-weight:900;color:var(--ink2);line-height:1;}
+.d1 .s-close .cl-next .cn-body{text-align:right;flex:1;}
+.d1 .s-close .cl-next .cn-k{font-family:var(--mono);font-size:24px;color:var(--ink2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+.d1 .s-close .cl-next .cn-t{font-size:44px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.d1 .s-close .cl-next .cn-d{font-size:24px;color:var(--w2);margin-top:10px;line-height:1.4;}
+
+
+/* ===== m2-02-commands-settings.html (scoped d2) ===== */
+
+.d2 .s-cover{justify-content:center;padding:140px 160px;position:relative;overflow:hidden;}
+.d2 .s-cover .brand{position:absolute;top:80px;right:160px;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:14px;}
+.d2 .s-cover .brand .orb{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 22px var(--ink);}
+.d2 .s-cover .stamp{position:absolute;top:80px;left:160px;font-family:var(--mono);font-size:24px;color:var(--w3);letter-spacing:.1em;}
+.d2 .s-cover .lesson-tag{font-family:var(--mono);font-size:26px;color:var(--ink2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:32px;display:flex;align-items:center;gap:16px;}
+.d2 .s-cover .lesson-tag::before{content:"";width:56px;height:2px;background:var(--ink);}
+.d2 .s-cover h1.hero{margin-bottom:48px;font-size:148px;}
+.d2 .s-cover .cover-lede{font-size:38px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1300px;}
+.d2 .s-cover .cover-lede strong{color:var(--w);font-weight:500;}
+.d2 .s-cover .cover-lede code{font-family:var(--mono);background:var(--bg2);border:1px solid var(--line);padding:4px 12px;border-radius:6px;color:var(--teal);font-size:30px;}
+.d2 .s-cover .meta{position:absolute;bottom:80px;right:160px;left:160px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.1em;padding-top:32px;border-top:1px solid var(--line);}
+
+.d2 .s-intro .in-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;margin-top:32px;align-items:stretch;}
+.d2 .in-box{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:44px 40px;display:flex;flex-direction:column;gap:20px;}
+.d2 .in-box h3{font-size:40px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.d2 .in-box h3 em{font-style:normal;color:var(--ink2);}
+.d2 .in-box .in-d{font-size:24px;line-height:1.5;color:var(--w2);font-weight:300;}
+.d2 .in-box .in-d strong{color:var(--w);font-weight:500;}
+.d2 .in-box .in-d code{font-family:var(--mono);font-size:22px;background:var(--bg3);padding:3px 10px;border-radius:5px;color:var(--teal);border:1px solid var(--line);}
+.d2 .in-terminal{background:#04040a;border:1px solid var(--line);border-radius:12px;padding:22px 28px;font-family:var(--mono);font-size:20px;line-height:1.7;color:#c4c1b8;direction:ltr;text-align:left;margin-top:auto;}
+.d2 .in-terminal .prompt{color:var(--ink2);}
+.d2 .in-terminal .cmd{color:var(--teal);}
+.d2 .in-terminal .arg{color:var(--amber);}
+.d2 .in-terminal .out{color:var(--w2);}
+.d2 .in-terminal .c{color:#4a4a5e;}
+
+.d2 .s-cmds{padding:80px 100px 100px !important;}
+.d2 .s-cmds .cat-tag{font-family:var(--mono);font-size:20px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:6px 14px;border-radius:6px;align-self:flex-start;margin-bottom:18px;}
+.d2 .s-cmds .cat-tag.ses{background:var(--teald);color:var(--teal);}
+.d2 .s-cmds .cat-tag.util{background:var(--inkd);color:var(--ink2);}
+.d2 .s-cmds .cat-tag.pow{background:var(--amberd);color:var(--amber);}
+.d2 .cmd-table{background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:180px 1fr 1fr;flex:1;margin-top:16px;}
+.d2 .cmd-table > div{padding:18px 26px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);font-size:21px;color:var(--w2);line-height:1.4;display:flex;align-items:center;}
+.d2 .cmd-table > div:nth-child(3n){border-left:none;}
+.d2 .cmd-table > div:nth-last-child(-n+3){border-bottom:none;}
+.d2 .cmd-table .head{font-family:var(--mono);font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--w3);background:var(--bg3);font-weight:500;padding:18px 26px;}
+.d2 .cmd-table .cmd{font-family:var(--mono);font-size:24px;color:var(--teal);font-weight:600;}
+.d2 .cmd-table .cmd.p{color:var(--ink2);}
+.d2 .cmd-table .cmd.a{color:var(--amber);}
+.d2 .cmd-table .cmd.c{color:var(--coral);}
+.d2 .cmd-table .what{color:var(--w);font-size:21px;}
+.d2 .cmd-table .what strong{color:var(--w);font-weight:600;}
+.d2 .cmd-table .when{font-family:var(--mono);font-size:19px;color:var(--w2);direction:ltr;text-align:left;}
+.d2 .cmd-table .when strong{color:var(--ink2);font-weight:500;}
+
+.d2 .s-power .pow-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;flex:1;margin-top:24px;}
+.d2 .pow-card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:26px 32px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;}
+.d2 .pow-card.a{border-color:rgba(99,85,245,.3);}
+.d2 .pow-card.b{border-color:rgba(0,212,160,.3);}
+.d2 .pow-card.c{border-color:rgba(240,165,0,.3);}
+.d2 .pow-card.d{border-color:rgba(148,136,255,.3);}
+.d2 .pow-card.e{border-color:rgba(255,152,128,.3);}
+.d2 .pow-card.f{border-color:rgba(255,107,80,.28);}
+.d2 .pow-card .pw-key{font-family:var(--mono);font-size:22px;font-weight:700;padding:8px 14px;border-radius:8px;line-height:1;letter-spacing:-.01em;white-space:nowrap;}
+.d2 .pow-card.a .pw-key{background:rgba(99,85,245,.16);color:var(--ink2);}
+.d2 .pow-card.b .pw-key{background:rgba(0,212,160,.14);color:var(--teal);}
+.d2 .pow-card.c .pw-key{background:rgba(240,165,0,.14);color:var(--amber);}
+.d2 .pow-card.d .pw-key{background:rgba(148,136,255,.16);color:#b8b0ff;}
+.d2 .pow-card.e .pw-key{background:rgba(255,152,128,.14);color:#ff9880;}
+.d2 .pow-card.f .pw-key{background:rgba(255,107,80,.14);color:var(--coral);}
+.d2 .pow-card .pw-body .pw-t{font-size:22px;font-weight:700;color:var(--w);line-height:1.2;margin-bottom:6px;}
+.d2 .pow-card .pw-body .pw-d{font-size:19px;line-height:1.4;color:var(--w2);font-weight:300;}
+.d2 .pow-card .pw-body .pw-d strong{color:var(--w);font-weight:500;}
+.d2 .pow-card .pw-body .pw-d code{font-family:var(--mono);font-size:17px;background:var(--bg3);padding:1px 7px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+
+/* 05 / Workflows · agentic-mode demo */
+.d2 .s-workflows .wf-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;flex:1;margin-top:24px;align-items:stretch;}
+.d2 .s-workflows .wf-terminal{background:#04040a;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;}
+.d2 .s-workflows .wf-terminal .term-chrome{background:#1a1a2e;padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);}
+.d2 .s-workflows .wf-terminal .term-chrome .dot{width:11px;height:11px;border-radius:50%;}
+.d2 .s-workflows .wf-terminal .term-chrome .dot.r{background:#ff5f56;}
+.d2 .s-workflows .wf-terminal .term-chrome .dot.y{background:#ffbd2e;}
+.d2 .s-workflows .wf-terminal .term-chrome .dot.g{background:#27c93f;}
+.d2 .s-workflows .wf-terminal .term-chrome .title{font-family:var(--mono);font-size:14px;color:var(--w3);margin-right:auto;letter-spacing:.08em;}
+.d2 .s-workflows .wf-body{padding:28px 32px;font-family:var(--mono);font-size:19px;line-height:1.85;color:#c4c1b8;direction:ltr;text-align:left;flex:1;display:flex;flex-direction:column;gap:2px;}
+.d2 .s-workflows .wf-body .prompt{color:var(--ink2);font-weight:600;}
+.d2 .s-workflows .wf-body .config{color:var(--w);}
+.d2 .s-workflows .wf-body .config .on{color:var(--teal);font-weight:700;}
+.d2 .s-workflows .wf-body .sub{color:var(--w3);padding-right:18px;display:block;padding-left:18px;}
+.d2 .s-workflows .wf-body .sub::before{content:"└  ";color:var(--w3);}
+.d2 .s-workflows .wf-body .blank{height:14px;}
+.d2 .s-workflows .wf-body .user{color:var(--w);font-weight:500;}
+.d2 .s-workflows .wf-body .user .keyword{color:#ff7ab8;font-weight:700;background:rgba(255,122,184,.08);padding:0 4px;border-radius:3px;}
+.d2 .s-workflows .wf-body .plan{color:var(--amber);font-weight:600;margin-top:14px;}
+.d2 .s-workflows .wf-body .step{color:var(--w2);padding-left:6px;}
+.d2 .s-workflows .wf-body .step .check{color:var(--teal);font-weight:700;margin-right:8px;}
+.d2 .s-workflows .wf-body .step .meta{color:var(--w3);font-size:.85em;margin-left:8px;}
+.d2 .s-workflows .wf-body .done{color:var(--teal);font-weight:700;margin-top:10px;letter-spacing:.02em;}
+.d2 .s-workflows .wf-body .done .time{color:var(--w3);font-weight:400;margin-left:10px;}
+.d2 .s-workflows .wf-body .cursor{display:inline-block;width:10px;height:20px;background:var(--w);vertical-align:-3px;margin-left:3px;animation:wfBlink 1s steps(2) infinite;}
+@keyframes wfBlink{50%{opacity:0;}}
+
+.d2 .s-workflows .wf-side{display:flex;flex-direction:column;gap:18px;}
+.d2 .s-workflows .wf-explain{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px 28px;}
+.d2 .s-workflows .wf-explain h3{font-size:26px;font-weight:800;color:var(--w);letter-spacing:-.02em;line-height:1.2;margin-bottom:10px;}
+.d2 .s-workflows .wf-explain h3 em{font-style:normal;color:var(--ink2);}
+.d2 .s-workflows .wf-explain p{font-size:19px;line-height:1.55;color:var(--w2);font-weight:300;}
+.d2 .s-workflows .wf-explain p strong{color:var(--w);font-weight:500;}
+.d2 .s-workflows .wf-explain code{font-family:var(--mono);font-size:17px;background:var(--bg3);padding:2px 8px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+.d2 .s-workflows .wf-cards{display:grid;grid-template-rows:repeat(3,1fr);gap:14px;flex:1;}
+.d2 .s-workflows .wf-card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;gap:8px;}
+.d2 .s-workflows .wf-card.a{border-color:rgba(0,212,160,.3);}
+.d2 .s-workflows .wf-card.b{border-color:rgba(148,136,255,.3);}
+.d2 .s-workflows .wf-card.c{border-color:rgba(240,165,0,.3);}
+.d2 .s-workflows .wf-card .wc-tag{font-family:var(--mono);font-size:15px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;}
+.d2 .s-workflows .wf-card.a .wc-tag{color:var(--teal);}
+.d2 .s-workflows .wf-card.b .wc-tag{color:#b8b0ff;}
+.d2 .s-workflows .wf-card.c .wc-tag{color:var(--amber);}
+.d2 .s-workflows .wf-card .wc-prompt{font-family:var(--mono);font-size:18px;line-height:1.45;color:var(--w);direction:ltr;text-align:left;}
+.d2 .s-workflows .wf-card .wc-prompt .keyword{color:#ff7ab8;font-weight:700;}
+
+.d2 .s-custom .cu-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;flex:1;margin-top:32px;align-items:stretch;}
+.d2 .cu-explain{display:flex;flex-direction:column;gap:22px;justify-content:center;}
+.d2 .cu-explain h3{font-size:42px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.d2 .cu-explain h3 em{font-style:normal;color:var(--ink2);}
+.d2 .cu-explain .cu-d{font-size:26px;line-height:1.5;color:var(--w2);font-weight:300;}
+.d2 .cu-explain .cu-d strong{color:var(--w);font-weight:500;}
+.d2 .cu-explain .cu-d code{font-family:var(--mono);font-size:22px;background:var(--bg2);padding:3px 10px;border-radius:5px;color:var(--teal);border:1px solid var(--line);}
+.d2 .cu-rows{display:flex;flex-direction:column;gap:12px;}
+.d2 .cu-row{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px 24px;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;}
+.d2 .cu-row .n{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--ink2);}
+.d2 .cu-row .t{font-size:22px;color:var(--w);line-height:1.4;}
+.d2 .cu-row .t strong{color:var(--w);font-weight:600;}
+.d2 .cu-row .t code{font-family:var(--mono);font-size:20px;background:var(--bg3);padding:2px 8px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+.d2 .cu-code{
+  background:#04040a;border:1px solid var(--line);border-radius:16px;
+  padding:32px 36px;font-family:var(--mono);font-size:21px;line-height:1.8;
+  color:#c4c1b8;direction:ltr;text-align:left;position:relative;
+}
+.d2 .cu-code::before{
+  content:".claude/commands/audit-components.md";position:absolute;top:-12px;right:24px;
+  background:var(--teal);color:#02221a;padding:4px 12px;border-radius:5px;
+  font-size:16px;font-weight:700;letter-spacing:.08em;
+}
+.d2 .cu-code .h{color:var(--ink2);font-weight:700;}
+.d2 .cu-code .md-h{color:#ffc14d;font-weight:700;}
+.d2 .cu-code .c{color:#4a4a5e;}
+.d2 .cu-code .var{color:var(--teal);font-weight:600;}
+.d2 .cu-code .path{color:var(--amber);}
+.d2 .cu-code .text{color:#c4c1b8;}
+
+.d2 .s-demo-step{background:linear-gradient(180deg,rgba(0,212,160,.04) 0%,var(--bg) 60%);}
+.d2 .s-demo-step .demo-kicker{display:flex;align-items:center;gap:18px;margin-bottom:32px;}
+.d2 .demo-badge{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:.16em;padding:10px 20px;border-radius:8px;background:var(--teal);color:#02221a;text-transform:uppercase;box-shadow:0 0 40px rgba(0,212,160,.4);}
+.d2 .s-demo-step .demo-num{font-family:var(--mono);font-size:26px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;}
+.d2 .s-demo-step h1.title-sm{margin-bottom:28px;}
+.d2 .s-demo-step .demo-setup{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px 32px;margin-bottom:24px;display:flex;gap:24px;align-items:center;}
+.d2 .s-demo-step .demo-setup .s-k{font-family:var(--mono);font-size:22px;color:var(--ink2);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.d2 .s-demo-step .demo-setup .s-t{font-size:24px;color:var(--w);line-height:1.4;}
+.d2 .s-demo-step .demo-setup .s-t strong{color:var(--w);font-weight:600;}
+.d2 .s-demo-step .demo-setup .s-t code{font-family:var(--mono);font-size:22px;background:var(--bg3);padding:3px 10px;border-radius:5px;color:var(--teal);border:1px solid var(--line);}
+.d2 .demo-flow{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;flex:1;}
+.d2 .demo-steps{background:var(--bg2);border:1px solid rgba(0,212,160,.25);border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;gap:14px;}
+.d2 .demo-steps .ds-head{font-family:var(--mono);font-size:22px;letter-spacing:.12em;color:var(--teal);text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.d2 .demo-step{display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:flex-start;}
+.d2 .demo-step .dsn{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--teal);background:rgba(0,212,160,.14);border-radius:8px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;line-height:1;}
+.d2 .demo-step .dst{font-size:22px;line-height:1.4;color:var(--w);padding-top:10px;}
+.d2 .demo-step .dst strong{color:var(--w);font-weight:600;}
+.d2 .demo-step .dst code{font-family:var(--mono);font-size:20px;background:var(--bg3);padding:3px 10px;border-radius:5px;color:var(--teal);border:1px solid var(--line);}
+.d2 .demo-side{display:flex;flex-direction:column;gap:20px;}
+.d2 .demo-goal{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:28px 32px;}
+.d2 .demo-goal .dg-h{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px;}
+.d2 .demo-goal .dg-t{font-size:26px;font-weight:700;color:var(--w);line-height:1.25;}
+.d2 .demo-goal .dg-d{font-size:22px;line-height:1.5;color:var(--w2);margin-top:10px;font-weight:300;}
+.d2 .demo-fallback{background:var(--bg3);border:1px dashed rgba(255,255,255,.15);border-radius:18px;padding:28px 32px;display:flex;flex-direction:column;gap:12px;flex:1;}
+.d2 .demo-fallback .df-h{font-family:var(--mono);font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);}
+.d2 .demo-fallback .df-t{font-size:22px;line-height:1.4;color:var(--w2);font-weight:300;}
+.d2 .demo-fallback .df-t strong{color:var(--w);font-weight:500;}
+.d2 .demo-time{margin-top:8px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.08em;}
+.d2 .demo-time strong{color:var(--teal);}
+
+.d2 .s-examples .ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1;margin-top:32px;}
+.d2 .ex-card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:32px 36px;display:flex;flex-direction:column;gap:18px;}
+.d2 .ex-card.a{border-color:rgba(99,85,245,.28);}
+.d2 .ex-card.b{border-color:rgba(0,212,160,.28);}
+.d2 .ex-card.c{border-color:rgba(240,165,0,.28);}
+.d2 .ex-card .ex-cmd{font-family:var(--mono);font-size:28px;font-weight:700;letter-spacing:-.01em;}
+.d2 .ex-card.a .ex-cmd{color:var(--ink2);}
+.d2 .ex-card.b .ex-cmd{color:var(--teal);}
+.d2 .ex-card.c .ex-cmd{color:var(--amber);}
+.d2 .ex-card .ex-t{font-size:24px;font-weight:700;color:var(--w);line-height:1.2;padding-bottom:12px;border-bottom:1px solid var(--line);}
+.d2 .ex-card .ex-d{font-size:20px;line-height:1.5;color:var(--w2);font-weight:300;}
+.d2 .ex-card .ex-d strong{color:var(--w);font-weight:500;}
+.d2 .ex-code{background:#04040a;border:1px solid var(--line);border-radius:10px;padding:18px 22px;font-family:var(--mono);font-size:18px;line-height:1.6;color:#c4c1b8;direction:ltr;text-align:left;margin-top:auto;}
+.d2 .ex-code .md-h{color:#ffc14d;font-weight:700;}
+.d2 .ex-code .h{color:var(--ink2);}
+.d2 .ex-code .c{color:#4a4a5e;}
+.d2 .ex-code .var{color:var(--teal);}
+
+.d2 .s-gotchas .gt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;flex:1;margin-top:32px;}
+.d2 .gt-card{background:var(--bg2);border:1px solid rgba(255,107,80,.28);border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;gap:16px;}
+.d2 .gt-card .gt-h{display:flex;align-items:center;gap:18px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.d2 .gt-card .gt-n{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--coral);width:46px;height:46px;border-radius:12px;background:rgba(255,107,80,.16);display:flex;align-items:center;justify-content:center;line-height:1;}
+.d2 .gt-card .gt-title{font-family:var(--mono);font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);font-weight:500;}
+.d2 .gt-card .gt-bad{font-size:24px;line-height:1.4;color:var(--w);font-weight:500;}
+.d2 .gt-card .gt-fix{background:rgba(0,212,160,.08);border:1px solid rgba(0,212,160,.22);border-radius:12px;padding:16px 20px;margin-top:auto;display:flex;gap:14px;align-items:flex-start;}
+.d2 .gt-card .gt-fix .f-k{font-family:var(--mono);font-size:20px;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding-top:2px;}
+.d2 .gt-card .gt-fix .f-t{font-size:22px;line-height:1.45;color:var(--w);font-weight:400;}
+.d2 .gt-card .gt-fix .f-t strong{color:var(--w);font-weight:600;}
+
+.d2 .s-cheat .cs-banner{margin-top:16px;padding:20px 28px;background:var(--inkd);border:1px solid rgba(99,85,245,.3);border-radius:12px;display:flex;gap:20px;align-items:center;font-size:24px;color:var(--w);margin-bottom:24px;}
+.d2 .s-cheat .cs-banner .k{font-family:var(--mono);color:var(--ink2);font-size:22px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;}
+.d2 .s-cheat .cs-banner strong{color:var(--w);font-weight:600;}
+.d2 .s-cheat .cheat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;flex:1;}
+.d2 .cheat-card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;gap:10px;}
+.d2 .cheat-card .cc-h{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;}
+.d2 .cheat-rule{font-size:20px;line-height:1.4;color:var(--w);display:flex;gap:10px;align-items:flex-start;}
+.d2 .cheat-rule::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink2);margin-top:10px;flex-shrink:0;}
+.d2 .cheat-rule code{font-family:var(--mono);font-size:18px;background:var(--bg3);padding:2px 7px;border-radius:4px;color:var(--teal);border:1px solid var(--line);}
+.d2 .cheat-rule strong{color:var(--w);font-weight:600;}
+.d2 .cheat-card.green .cc-h{color:var(--teal);}
+.d2 .cheat-card.green .cheat-rule::before{background:var(--teal);}
+.d2 .cheat-card.amber .cc-h{color:var(--amber);}
+.d2 .cheat-card.amber .cheat-rule::before{background:var(--amber);}
+
+.d2 .s-close{justify-content:center;align-items:center;text-align:center;padding:160px;}
+.d2 .s-close h1{font-size:112px;font-weight:900;line-height:1;letter-spacing:-.03em;margin-bottom:36px;max-width:1400px;}
+.d2 .s-close h1 em{font-style:normal;color:var(--ink2);}
+.d2 .s-close .cl-lede{font-size:36px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1200px;}
+.d2 .s-close .cl-next{margin-top:56px;padding:40px 56px;background:var(--bg2);border:1px solid rgba(99,85,245,.3);border-radius:20px;display:flex;gap:32px;align-items:center;max-width:1400px;}
+.d2 .s-close .cl-next .cn-arrow{font-family:var(--mono);font-size:56px;font-weight:900;color:var(--ink2);line-height:1;}
+.d2 .s-close .cl-next .cn-body{text-align:right;flex:1;}
+.d2 .s-close .cl-next .cn-k{font-family:var(--mono);font-size:24px;color:var(--ink2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+.d2 .s-close .cl-next .cn-t{font-size:44px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.02em;}
+.d2 .s-close .cl-next .cn-d{font-size:24px;color:var(--w2);margin-top:10px;line-height:1.4;}
+
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+<section class="ds-slide ws-edge" data-label="פרק · קלוד קוד בטרמינל">
+  <div class="ds-wrap ws-cover ws-cc-cover">
+    <div class="brand"><span class="orb"></span><span>Claude Code · Workshop</span></div>
+    <div class="stamp">חלק 2 · נושא 1 / 3</div>
+    <div class="kicker">פרק 2 · קלוד קוד בטרמינל</div>
+    <div class="cc-frame"><img src="claude-code-welcome.png" alt="Welcome to Claude Code"></div>
+    <div class="cc-lede">מריצים אותו ומכירים את סביבת העבודה — <strong>ה-REPL, הקיצורים, והטעויות שכדאי להכיר.</strong></div>
+  </div>
+</section>
+
+<section class="ds-slide d1" data-label="01·קיצורי-מקלדת">
+  <div class="ds-wrap s-shortcuts">
+  <div class="kicker">01 / חיצים · קיצורים · חיוניים</div>
+  <h1 class="title-sm">ארבעה <em>מקשים שתשתמשו בהם תמיד.</em></h1>
+
+  <div class="sc-grid">
+    <div class="sc-card a">
+      <span class="sc-key">↑ ↓</span>
+      <div class="sc-t">היסטוריית פקודות</div>
+      <div class="sc-d">חיצים למעלה/למטה <strong>עוברים בין פקודות קודמות.</strong> הקלדתם <code>git status</code> לפני רגע? ↑ אחד ו-Enter.</div>
+    </div>
+
+    <div class="sc-card b">
+      <span class="sc-key">Tab ⇥</span>
+      <div class="sc-t">השלמה אוטומטית</div>
+      <div class="sc-d">מקלידים <code>cd com</code> ו-<strong>Tab</strong> → Terminal משלים ל-<code>cd components/</code>. חוסך טעויות הקלדה.</div>
+    </div>
+
+    <div class="sc-card c">
+      <span class="sc-key">Ctrl + C</span>
+      <div class="sc-t">עצירה מייד</div>
+      <div class="sc-d">עוצר <strong>כל פקודה שרצה.</strong> Claude Code בלולאה אינסופית? Ctrl+C ועוצר. לא גורם נזק.</div>
+    </div>
+
+    <div class="sc-card d">
+      <span class="sc-key">clear / ⌘K</span>
+      <div class="sc-t">ניקוי המסך</div>
+      <div class="sc-d"><code>clear</code> (כפקודה) או <strong>⌘K במק.</strong> מנקה את התצוגה. לא מוחק היסטוריה — רק מנקה את החלון.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="ds-slide d1" data-label="01·repl">
+  <div class="ds-wrap s-repl">
+  <div class="kicker">02 / מה רואים כש-claude רץ</div>
+  <h1 class="title-sm">ה-REPL <em>של Claude Code.</em></h1>
+
+  <div class="rp-layout">
+    <div class="rp-mock">
+      <div class="terminal-chrome">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="title">claude — design-system</span>
+        <span id="rpl-hint" style="font-family:var(--mono);font-size:13px;color:var(--teal);letter-spacing:.08em;opacity:.8;animation:d1_blink 1.4s infinite;">▸ → המשך</span>
+      </div>
+      <div class="rp-body" id="rpl-body" style="white-space:pre-wrap;"></div>
+    </div>
+
+    <div class="rp-explain">
+      <h3>זה <em>פחות מפחיד</em> ממה שנראה.</h3>
+      <div class="rp-rows">
+        <div class="rp-row">
+          <div class="n">01</div>
+          <div class="t"><strong>Banner למעלה:</strong> פרויקט · מודל · status</div>
+        </div>
+        <div class="rp-row">
+          <div class="n">02</div>
+          <div class="t"><strong><code>&gt;</code> prompt:</strong> מקום לכתוב פרומפט</div>
+        </div>
+        <div class="rp-row">
+          <div class="n">03</div>
+          <div class="t"><strong><code>●</code> tool calls:</strong> רואים מה Claude עושה</div>
+        </div>
+        <div class="rp-row">
+          <div class="n">04</div>
+          <div class="t"><strong>יציאה:</strong> <code>exit</code> או Ctrl+D</div>
+        </div>
+        <div class="rp-row">
+          <div class="n">05</div>
+          <div class="t"><strong>עזרה:</strong> <code>/help</code> — רשימת כל slash commands</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<script>
+/* slide "01·repl" — click/arrow-driven live Claude Code session (same capture-phase
+ * step pattern as the live terminal: only intercepts keys while this slide is active). */
+(function(){
+  var LABEL='01·repl', MSG='Review components/button.tsx', MAX=5;
+  var step=0, animating=false, skip=false;
+  var body=document.getElementById('rpl-body');
+  var hint=document.getElementById('rpl-hint');
+  var HEAD=[
+    '<span class="banner">┌─ Claude Code v1.2.0 ─────────┐</span>',
+    '<span class="banner">│ Project: design-system       │</span>',
+    '<span class="banner">│ Model: Sonnet 4.6 · Thinking │</span>',
+    '<span class="banner">└──────────────────────────────┘</span>',
+    '<span class="sub">Type /help for commands</span>',
+    ''
+  ];
+  function buildState(n){
+    var L=HEAD.slice();
+    if(n<=1){
+      L.push('<span class="prompt">&gt;</span> <span class="user-msg" id="rpl-active">'+(n===1?MSG:'')+'</span><span class="cursor">█</span>');
+      return L.join('\n');
+    }
+    L.push('<span class="prompt">&gt;</span> <span class="user-msg">'+MSG+'</span>');
+    L.push('');
+    var C=['<span class="tool">● Read</span>(<span class="file">components/button.tsx</span>)'];
+    if(n>=3) C.push('<span class="tool">●</span> <span class="resp">Analyzing... 87 lines, 4 props</span>');
+    if(n>=4){ C.push('<span class="tool">●</span> <span class="resp">Found 2 issues: hardcoded hex</span>'); C.push('<span class="tool">●</span> <span class="resp">at line 23 and 45</span>'); }
+    if(n>=5){
+      C.push(''); C.push('<span class="resp">Want me to fix them? (y/n)</span>'); C.push('');
+      C.push('<span class="prompt">&gt;</span> <span class="cursor">█</span>');
+    } else {
+      C[C.length-1]+=' <span class="cursor">█</span>';
+    }
+    return L.concat(C).join('\n');
+  }
+  function syncHint(){ if(hint) hint.style.display=(step>=MAX)?'none':''; }
+  function render(n){ if(body) body.innerHTML=buildState(n); syncHint(); }
+  function animateType(){
+    var el=document.getElementById('rpl-active'); if(!el) return;
+    var i=0; animating=true; skip=false;
+    (function tick(){
+      if(skip){ el.textContent=MSG; animating=false; skip=false; return; }
+      el.textContent=MSG.slice(0,i);
+      if(i<MSG.length){ i++; setTimeout(tick,40); } else { animating=false; }
+    })();
+  }
+  function isActive(){
+    var d=document.querySelector('deck-stage'); if(!d) return false;
+    var c=d.children;
+    for(var i=0;i<c.length;i++){ if(c[i].tagName==='SECTION' && c[i].getAttribute('data-label')===LABEL) return c[i].hasAttribute('data-deck-active'); }
+    return false;
+  }
+  function doNext(){
+    if(!isActive()) return false;
+    if(animating){ skip=true; return true; }
+    if(step>=MAX) return false;
+    step++;
+    if(step===1){ render(0); animateType(); } else { render(step); }
+    syncHint(); return true;
+  }
+  function doPrev(){
+    if(!isActive()) return false;
+    if(animating){ skip=true; return true; }
+    if(step<=0) return false;
+    step--; render(step); return true;
+  }
+  window.addEventListener('keydown', function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    if(!isActive()) return;
+    var k=e.key, isN=(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Spacebar'), isP=(k==='ArrowLeft'||k==='PageUp');
+    if(!isN && !isP) return;
+    if((isN?doNext():doPrev())){ e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  if(body){ body.style.cursor='pointer'; body.addEventListener('click', function(e){ if(!isActive()) return; e.preventDefault(); e.stopPropagation(); doNext(); }); }
+  var deck=document.querySelector('deck-stage');
+  if(deck){ deck.addEventListener('slidechange', function(e){
+    var d=e.detail||{};
+    if(d.slide && d.slide.getAttribute && d.slide.getAttribute('data-label')===LABEL){
+      step=(typeof d.previousIndex==='number' && d.previousIndex>d.index)?MAX:0;
+      render(step);
+    }
+  }); }
+  render(0);
+})();
+</script>
+
+<section class="ds-slide ws-edge" data-label="וידאו · Claude Code ב-Cursor">
+  <div class="ds-wrap ws-cover ws-cc-cover">
+    <div class="brand"><span class="orb"></span><span>Claude Code · Workshop</span></div>
+    <div class="stamp">דמו חי</div>
+    <div class="kicker">דמו · Claude Code בטרמינל של Cursor</div>
+    <div class="cc-frame"><video id="vid-cursor" muted loop playsinline preload="auto" style="display:block;width:100%;height:auto;" src="claude-code-cursor.mov"></video></div>
+    <div class="cc-lede">אפשר להריץ את Claude Code <strong>בכל טרמינל</strong> — גם בתוך ה-Editor, כמו Cursor.</div>
+  </div>
+</section>
+
+<script>
+/* play the Cursor demo video only while its slide is active */
+(function(){
+  var LABEL='וידאו · Claude Code ב-Cursor';
+  var v=document.getElementById('vid-cursor'); if(!v) return;
+  function activeIsMine(){
+    var d=document.querySelector('deck-stage'); if(!d) return false;
+    var c=d.children;
+    for(var i=0;i<c.length;i++){ if(c[i].tagName==='SECTION' && c[i].hasAttribute('data-deck-active')) return c[i].getAttribute('data-label')===LABEL; }
+    return false;
+  }
+  function sync(){
+    if(activeIsMine()){ try{ v.currentTime=0; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }catch(e){} }
+    else { try{ v.pause(); }catch(e){} }
+  }
+  var d=document.querySelector('deck-stage');
+  if(d) d.addEventListener('slidechange', sync);
+  v.addEventListener('click', function(){ if(v.paused) v.play(); else v.pause(); });
+  setTimeout(sync, 300);
+})();
+</script>
+
+<section class="ds-slide d1" data-label="01·gotchas">
+  <div class="ds-wrap s-gotchas">
+  <div class="kicker">03 / טעויות נפוצות של מתחילים</div>
+  <h1 class="title-sm">ארבעה בורות. <em>שכל אחד נפל בהם.</em></h1>
+
+  <div class="gt-grid">
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">01</div>
+        <div class="gt-title">להריץ claude בתיקייה לא נכונה</div>
+      </div>
+      <div class="gt-bad">פותחים Terminal, מייד <code>claude</code> → Claude פתוח ב-<code>~/</code> (home), לא בפרויקט. לא רואה את CLAUDE.md.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t"><strong>תמיד cd לפרויקט קודם.</strong> <code>cd design-system</code> ואז <code>claude</code>.</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">02</div>
+        <div class="gt-title">מקלידים נתיבים ארוכים ביד</div>
+      </div>
+      <div class="gt-bad">כותבים <code>cd components/buttons/...</code> אות-אות, טועים בתו אחד, ומתחילים מחדש.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t"><strong>Tab</strong> משלים נתיבים, <strong>↑</strong> מחזיר פקודות קודמות. כמעט לא מקלידים מאפס.</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">03</div>
+        <div class="gt-title">מדברים עם Claude ב״פקודות״</div>
+      </div>
+      <div class="gt-bad">מנסים לנסח כל בקשה כמו פקודת CLI מדויקת — ונתקעים על התחביר במקום פשוט לבקש.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t">כותבים <strong>בשפה חופשית</strong>, כמו לאדם. Claude מתרגם לפקודות ולפעולות לבד.</span>
+      </div>
+    </div>
+
+    <div class="gt-card">
+      <div class="gt-h">
+        <div class="gt-n">04</div>
+        <div class="gt-title">פאניקה מתוצאה לא צפויה</div>
+      </div>
+      <div class="gt-bad">Claude מריץ פקודה ארוכה, המסך מתמלא ב-output. נדמה שנשבר. <strong>סוגרים את הטרמינל</strong> באמצע.</div>
+      <div class="gt-fix">
+        <span class="f-k">הכלל</span>
+        <span class="f-t">לא מפחד — <code>Ctrl+C</code> עוצר מייד, <strong>לא הורס כלום.</strong> ואז מסתכלים, מבינים, ממשיכים.</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="ds-slide d2" data-label="02·why">
+  <div class="ds-wrap s-intro">
+  <div class="kicker">הפתיחה · למה slash commands</div>
+  <h1 class="title-sm">פקודה אחת <em>= פרומפט של 20 שורות.</em></h1>
+
+  <div class="in-layout">
+    <div class="in-box">
+      <h3>Slash commands = <em>shortcuts.</em></h3>
+      <div class="in-d">
+        במקום להקליד כל פעם "סכם את השיחה ופתח חדשה" — <strong>כותבים <code>/compact</code></strong>. פקודה = מקרו של פעולה שחוזרת.
+      </div>
+      <div class="in-d">
+        יש <strong>built-in</strong> (מ-Anthropic) · ואפשר ליצור <strong>custom</strong> משלכם (ב-<code>.claude/commands/</code>).
+      </div>
+      <div class="in-terminal"><span class="c"># בלי slash commands:</span>
+<span class="prompt">&gt;</span> <span class="cmd">"Audit all components</span>
+<span class="cmd">  against brand tokens,</span>
+<span class="cmd">  write report to briefs/..."</span>
+
+<span class="c"># עם slash command:</span>
+<span class="prompt">&gt;</span> <span class="cmd">/audit-components</span>
+<span class="out">✓ same result, 1 word</span></div>
+    </div>
+
+    <div class="in-box">
+      <h3>שלוש קבוצות, <em>תפקיד לכל אחת.</em></h3>
+      <div class="in-d">
+        <strong>Session</strong> — ניהול השיחה (clear, compact, resume).
+      </div>
+      <div class="in-d">
+        <strong>Utility</strong> — מה קורה ברקע (model, status, config, cost).
+      </div>
+      <div class="in-d">
+        <strong>Custom</strong> — הפקודות <em>שלכם</em>, מותאמות לזרימה.
+      </div>
+      <div class="in-terminal"><span class="c"># Built-in (15+)</span>
+<span class="cmd">/help  /clear  /compact</span>
+<span class="cmd">/resume  /model  /cost</span>
+
+<span class="c"># Custom (שלכם)</span>
+<span class="cmd">/audit-components</span>
+<span class="cmd">/check-brand</span>
+<span class="cmd">/new-brief</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="ds-slide d2" data-label="02·session-commands">
+  <div class="ds-wrap s-cmds">
+  <div class="kicker">01 / Session commands</div>
+  <span class="cat-tag ses">Session · ניהול שיחה</span>
+  <h1 class="title-sm">ארבע פקודות. <em>שליטה מלאה בזרימה.</em></h1>
+
+  <div class="cmd-table">
+    <div class="head">Command</div>
+    <div class="head">מה עושה</div>
+    <div class="head">מתי להשתמש</div>
+
+    <div class="cmd">/help</div>
+    <div class="what"><strong>רשימת כל הפקודות הזמינות</strong> + custom שלכם</div>
+    <div class="when"><strong>First step.</strong> כששוכחים מה קיים</div>
+
+    <div class="cmd">/clear</div>
+    <div class="what"><strong>מוחק את השיחה</strong> — CLAUDE.md נשאר, Project נשאר</div>
+    <div class="when"><strong>עוברים למשימה חדשה</strong> לגמרי באותו פרויקט</div>
+
+    <div class="cmd">/compact</div>
+    <div class="what"><strong>דוחס את ההיסטוריה</strong> לסיכום קצר — מפנה context</div>
+    <div class="when"><strong>Approaching limit</strong> · לפני משימה חדשה גדולה</div>
+
+    <div class="cmd">/resume</div>
+    <div class="what"><strong>טוען session קודם</strong> — בוחרים מרשימה, ממשיכים</div>
+    <div class="when"><strong>חוזרים ליום הבא / אחרי הפסקה</strong></div>
+  </div>
+</div>
+</section>
+
+<section class="ds-slide d2" data-label="02·utility-commands">
+  <div class="ds-wrap s-cmds">
+  <div class="kicker">02 / Utility commands</div>
+  <span class="cat-tag util">Utility · תשתית</span>
+  <h1 class="title-sm">שש פקודות. <em>בדיקה ושליטה.</em></h1>
+
+  <div class="cmd-table">
+    <div class="head">Command</div>
+    <div class="head">מה עושה</div>
+    <div class="head">מתי להשתמש</div>
+
+    <div class="cmd p">/model</div>
+    <div class="what">החלפת מודל בשיחה — <strong>Opus / Sonnet / Haiku</strong></div>
+    <div class="when">משימה מסובכת? → Opus. פשוטה? → Haiku</div>
+
+    <div class="cmd p">/status</div>
+    <div class="what">סטטוס נוכחי — <strong>Project · מודל · context usage</strong></div>
+    <div class="when">לפני משימה גדולה — בדיקת מצב</div>
+
+    <div class="cmd p">/login · /logout</div>
+    <div class="what">התחברות והתנתקות — <strong>החלפת חשבון Anthropic</strong></div>
+    <div class="when">עובדים על מספר חשבונות (work/personal)</div>
+
+    <div class="cmd p">/config</div>
+    <div class="what">עריכה של settings — <strong>permissions, theme, defaults</strong></div>
+    <div class="when">שינוי הגדרה קבועה</div>
+
+    <div class="cmd p">/init</div>
+    <div class="what"><strong>יוצר CLAUDE.md אוטומטי</strong> מסריקת הפרויקט</div>
+    <div class="when"><strong>פרויקט חדש</strong> — point and shoot</div>
+
+    <div class="cmd p">/cost</div>
+    <div class="what">עלות מצטברת של ה-session — <strong>tokens + $</strong></div>
+    <div class="when">מודעות לעלות · לפני הרצה ארוכה</div>
+  </div>
+</div>
+</section>
+
+<section class="ds-slide d2" data-label="02·advanced-commands">
+  <div class="ds-wrap s-cmds">
+  <div class="kicker">03 / Advanced · pro commands</div>
+  <span class="cat-tag pow">Pro · למתקדמים</span>
+  <h1 class="title-sm">חמש פקודות <em>שפחות יודעים.</em></h1>
+
+  <div class="cmd-table">
+    <div class="head">Command</div>
+    <div class="head">מה עושה</div>
+    <div class="head">שימוש פרקטי</div>
+
+    <div class="cmd a">/review</div>
+    <div class="what">Review מובנה של <strong>PR / diff / קובץ</strong> — structured</div>
+    <div class="when">לפני שמאשרים code של Claude</div>
+
+    <div class="cmd a">/permissions</div>
+    <div class="what">ניהול <strong>אילו כלים מותר ל-Claude</strong> להפעיל (allow/deny)</div>
+    <div class="when">פרויקט רגיש — חוסמים Bash destructive</div>
+
+    <div class="cmd a">/mcp</div>
+    <div class="what">רשימה/הוספה של <strong>MCP servers</strong> פעילים</div>
+    <div class="when">בדיקת חיבורים · הוספת Figma/GitHub</div>
+
+    <div class="cmd a">/agents</div>
+    <div class="what">ניהול <strong>subagents</strong> — עוזרים מיוחדים למשימות ספציפיות</div>
+    <div class="when">מפעילים reviewer / tester אוטומטית</div>
+
+    <div class="cmd a">/memory</div>
+    <div class="what">עריכה מהירה של <strong>CLAUDE.md</strong> בלי לעזוב את הצ׳אט</div>
+    <div class="when">רואים תובנה חדשה → מעבירים ל-CLAUDE.md מייד</div>
+  </div>
+</div>
+</section>
+
+<section class="ds-slide d2" data-label="02·power-moves">
+  <div class="ds-wrap s-power">
+  <div class="kicker">04 / Power moves · מעבר ל-slash</div>
+  <h1 class="title-sm">שמונה קיצורים <em>שלא slash commands.</em></h1>
+  <div class="lede" style="max-width:1500px;">חלק מהחוכמה של Claude Code <strong>לא נמצאת בפקודות / אלא ב-prefixes ו-keystrokes.</strong> זו ה-עממיה האמיתית של משתמשים יומיומיים.</div>
+
+  <div class="pow-grid">
+    <div class="pow-card a">
+      <span class="pw-key">!cmd</span>
+      <div class="pw-body">
+        <div class="pw-t">Bash prefix</div>
+        <div class="pw-d">הרצה של shell ישר מתוך REPL. <code>!ls</code> · <code>!git log</code>. <strong>בלי לצאת מ-claude.</strong></div>
+      </div>
+    </div>
+
+    <div class="pow-card b">
+      <span class="pw-key"># note</span>
+      <div class="pw-body">
+        <div class="pw-t">הוספה ל-CLAUDE.md</div>
+        <div class="pw-d">הקלדת <code>#</code> בתחילת הודעה → Claude <strong>מוסיף את זה ל-CLAUDE.md</strong> אוטומטית.</div>
+      </div>
+    </div>
+
+    <div class="pow-card c">
+      <span class="pw-key">@file</span>
+      <div class="pw-body">
+        <div class="pw-t">קובץ mention</div>
+        <div class="pw-d"><code>@button.tsx</code> → fuzzy picker, Claude קורא <strong>רק את הקובץ הספציפי.</strong> מדויק.</div>
+      </div>
+    </div>
+
+    <div class="pow-card d">
+      <span class="pw-key">Ctrl+R</span>
+      <div class="pw-body">
+        <div class="pw-t">Show reasoning</div>
+        <div class="pw-d">חושף את <strong>thinking tokens</strong> של Claude — למה החליט מה שהחליט. debugging מעולה.</div>
+      </div>
+    </div>
+
+    <div class="pow-card e">
+      <span class="pw-key">Shift+Tab</span>
+      <div class="pw-body">
+        <div class="pw-t">Plan / auto-accept</div>
+        <div class="pw-d">Toggle בין <strong>plan mode</strong> (מתכנן לפני action) ל-<strong>auto-accept</strong> (edits בלי לשאול).</div>
+      </div>
+    </div>
+
+    <div class="pow-card f">
+      <span class="pw-key">Esc</span>
+      <div class="pw-body">
+        <div class="pw-t">Interrupt באמצע</div>
+        <div class="pw-d">Claude באמצע תשובה ארוכה · <strong>Esc עוצר</strong> בלי לאבד את ה-context. מיד ממשיכים אחרת.</div>
+      </div>
+    </div>
+
+    <div class="pow-card a">
+      <span class="pw-key">claude -p</span>
+      <div class="pw-body">
+        <div class="pw-t">Headless / one-shot</div>
+        <div class="pw-d"><code>claude -p "review PR"</code> — <strong>רץ בלי REPL, מדפיס, יוצא.</strong> מושלם ל-CI ו-scripts.</div>
+      </div>
+    </div>
+
+    <div class="pow-card b">
+      <span class="pw-key">claude -c</span>
+      <div class="pw-body">
+        <div class="pw-t">Continue last</div>
+        <div class="pw-d">ממשיך את ה-session <strong>הכי אחרון באותו folder</strong>. אלטרנטיבה מהירה ל-<code>/resume</code>.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="ds-slide d2" data-label="02·workflows">
+  <div class="ds-wrap s-workflows">
+  <div class="kicker">05 / Workflows · קלוד כסוכן</div>
+  <h1 class="title-sm">פעולה חדשה — <em>workflow.</em> מתכנן, מבצע, מסכם.</h1>
+  <div class="lede" style="max-width:1500px;">אחרי <code>/config → workflows: on</code>, המילה <strong>workflow</strong> בתוך prompt הופכת ל-keyword. Claude מפרק את המשימה ל-steps, מדווח על התקדמות, ומסכם בסוף. זה <strong>"do, don't ask"</strong> mode.</div>
+
+  <div class="wf-layout">
+    <!-- Terminal mock — the original demo from your screenshot -->
+    <div class="wf-terminal">
+      <div class="term-chrome">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="title">claude — workflow mode</span>
+      </div>
+      <div class="wf-body">
+        <div><span class="prompt">›</span> <span class="config">/config</span></div>
+        <div class="sub">Set workflows to <span class="on">ON</span></div>
+        <div class="blank"></div>
+        <div><span class="prompt">›</span> <span class="user">Run a <span class="keyword">workflow</span> to check all my files for spelling mistakes and list them.</span></div>
+        <div class="plan">✍ Planning task…</div>
+        <div class="step"><span class="check">✓</span>Step 1 · Scanning files <span class="meta">(47 files)</span></div>
+        <div class="step"><span class="check">✓</span>Step 2 · Detecting misspellings <span class="meta">(12 found)</span></div>
+        <div class="step"><span class="check">✓</span>Step 3 · Grouping by file</div>
+        <div class="done">✅ Workflow complete <span class="time">· 2m 14s</span></div>
+      </div>
+    </div>
+
+    <!-- Side: short explainer + 3 example cards -->
+    <div class="wf-side">
+      <div class="wf-explain">
+        <h3>איך זה שונה <em>מ-prompt רגיל?</em></h3>
+        <p>ב-prompt רגיל Claude שואל, מציע, ממתין. ב-<strong>workflow</strong> הוא <strong>מתכנן מראש</strong> את כל ה-steps, מציג אותם, ואז רץ עליהם עד לסוף — עם <code>✓</code> ליד כל אחד.</p>
+      </div>
+
+      <div class="wf-cards">
+        <div class="wf-card a">
+          <div class="wc-tag">Designer · audit</div>
+          <div class="wc-prompt">Run a <span class="keyword">workflow</span> to audit all Figma frames for typography inconsistencies and propose fixes.</div>
+        </div>
+        <div class="wf-card b">
+          <div class="wc-tag">Cross-tool · PRD → Figma → copy</div>
+          <div class="wc-prompt">Run a <span class="keyword">workflow</span> that reads my Notion PRD, generates the wireframe in Figma, and writes the UX copy.</div>
+        </div>
+        <div class="wf-card c">
+          <div class="wc-tag">PM · summarize</div>
+          <div class="wc-prompt">Run a <span class="keyword">workflow</span> to review the last 3 PRs and summarize what changed for the team.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+</deck-stage>
+<script src="workshop-bridge.js"></script>
+</body>
+</html>

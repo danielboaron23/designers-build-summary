@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop · design → code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<link rel="stylesheet" href="workshop-deck.css">
+<script src="deck-stage.js"></script>
+<style>
+.step-detail{display:grid;grid-template-columns:90px 1fr;gap:30px;align-items:start;flex:1;margin-top:18px;}
+.step-detail .big{font-family:var(--mono);font-size:64px;font-weight:700;color:var(--ink2);line-height:1;}
+.step-detail .body{display:flex;flex-direction:column;gap:22px;}
+.step-detail .body .lede{margin:0;}
+.aside{margin-top:auto;display:flex;gap:14px;align-items:center;background:var(--amberd);border:1px solid rgba(240,165,0,.3);border-radius:14px;padding:18px 24px;font-size:22px;color:var(--w2);}
+.aside .tag{font-family:var(--mono);color:var(--amber);font-size:18px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;flex:0 0 auto;}
+.must{background:var(--inkd);border:1px solid rgba(99,85,245,.4);border-radius:14px;padding:18px 24px;font-size:24px;color:var(--w);display:inline-flex;gap:12px;align-items:center;align-self:flex-start;}
+.must .k{font-family:var(--mono);color:var(--ink2);font-size:18px;letter-spacing:.08em;text-transform:uppercase;}
+.code.big-code{font-size:26px;line-height:1.75;max-width:none;align-self:stretch;}
+.code .lbl{color:var(--ink2);font-weight:600;}
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <section class="cover" data-label="פתיחה · design→code">
+    <div class="brand"><span class="orb"></span><span>Claude Code · Workshop</span></div>
+    <div class="sec-tag">Section 04</div>
+    <div class="kicker">My workflow · design → code</div>
+    <h1 class="hero">design <em>→</em> code<em>.</em></h1>
+    <div class="cover-lede">איך אני לוקח קומפוננטת <strong>Figma</strong> ומעביר ל-Claude. <strong>הפרומפט המדויק שלי</strong> — איך הוא בנוי, צעד אחר צעד.</div>
+  </section>
+
+  <section data-label="הרעיון">
+    <div class="eyebrow">הרעיון</div>
+    <h1 class="title-sm">קומפוננטה אחת <em>→ פרוטוטייפ עובד.</em></h1>
+    <div class="lede">אני לא מתאר מסך במילים. אני נותן ל-Claude את הקומפוננטה <strong>מ-Figma עצמה</strong>, את ה-design system, והסבר ממוקד אחד — והוא בונה. כל הסוד בפרומפט.</div>
+  </section>
+
+  <section data-label="5-השלבים">
+    <div class="eyebrow">הפרומפט שלי · מבט-על</div>
+    <h1 class="title-sm">חמישה שלבים. <em>בכל פעם.</em></h1>
+    <div class="steps">
+      <div class="step"><div class="sn">01</div><div class="sb"><div class="st">figma use</div><div class="sd">מפעיל את סקיל ה-Figma plugin.</div></div></div>
+      <div class="step"><div class="sn">02</div><div class="sb"><div class="st">Explain what you need</div><div class="sd">הקומפוננטה (dev mode) + ה-<span class="chip">div</span> + הסבר ממוקד.</div></div></div>
+      <div class="step"><div class="sn">03</div><div class="sb"><div class="st">Design-system MCP</div><div class="sd">קודם מושכים את ה-design system.</div></div></div>
+      <div class="step"><div class="sn">04</div><div class="sb"><div class="st">Implement it 1 by 1</div><div class="sd">צעד-צעד — <strong>you must say it.</strong></div></div></div>
+      <div class="step"><div class="sn">05</div><div class="sb"><div class="st">UI UX Pro Max</div><div class="sd">אם צריך — סקיל ההידוק.</div></div></div>
+    </div>
+  </section>
+
+  <section data-label="01·figma-use">
+    <div class="eyebrow"><span class="n">Step 01</span></div>
+    <h1 class="title-sm"><span class="chip" style="font-size:.7em">figma use</span> — מפעילים את הסקיל.</h1>
+    <div class="step-detail">
+      <div class="big">01</div>
+      <div class="body">
+        <div class="lede"><span class="chip">figma use</span> מפעיל את <strong>סקיל ה-Figma plugin</strong> — זה מה שנותן ל-Claude לקרוא נכון מ-Figma ולעבוד מולו.</div>
+        <div class="aside"><span class="tag">לפני הכל</span> ודאו שגם <strong>Figma MCP</strong> מחובר במצב <span class="chip">enabled</span> — זה לא חלק מהפרומפט, אבל בלעדיו זה לא יעבוד.</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-label="02·explain">
+    <div class="eyebrow"><span class="n">Step 02</span></div>
+    <h1 class="title-sm">Explain what you need <em>to Claude.</em></h1>
+    <div class="step-detail">
+      <div class="big">02</div>
+      <div class="body">
+        <ul class="wd-list" style="font-size:26px">
+          <li>הקומפוננטה מ-Figma ב-<strong>Dev Mode → Copy link to selection</strong></li>
+          <li>יחד עם ה-<span class="chip">div</span> שחיברתי — לשנות אותו, או להתחיל ממנו את הפרוטוטייפ</li>
+          <li>ומסביר <strong>מה אני רוצה שיקרה</strong> — הפלואו או השינוי, בהסבר <strong>הכי ממוקד</strong> שלי</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section data-label="03·design-system">
+    <div class="eyebrow"><span class="n">Step 03</span></div>
+    <h1 class="title-sm">Design-system <em>MCP.</em></h1>
+    <div class="step-detail">
+      <div class="big">03</div>
+      <div class="body">
+        <div class="lede"><strong>קודם</strong> ה-design system. אם יש לי design system — אני אומר ל-Claude למשוך אותו מה-<span class="chip">design-system MCP</span>, כדי שכל מה שייבנה ידבר בטוקנים ובקומפוננטות שלי.</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-label="04·implement">
+    <div class="eyebrow"><span class="n">Step 04</span></div>
+    <h1 class="title-sm">Implement it <em>1 by 1.</em></h1>
+    <div class="step-detail">
+      <div class="big">04</div>
+      <div class="body">
+        <div class="lede">מבקש ליישם <strong>צעד אחר צעד</strong>, לא הכל בבת אחת — ככה אני שולט, בודק כל חלק, ולא מקבל ערמה אחת גדולה.</div>
+        <div class="must"><span class="k">important</span> you must say it — “implement it 1 by 1”.</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-label="05·uiux">
+    <div class="eyebrow"><span class="n">Step 05</span></div>
+    <h1 class="title-sm">UI UX Pro Max — <em>אם צריך.</em></h1>
+    <div class="step-detail">
+      <div class="big">05</div>
+      <div class="body">
+        <div class="lede">כשרוצים להדק את התוצאה — מפעילים את סקיל <strong>UI UX Pro Max</strong>: היררכיה, spacing, מצבים, נגישות. השלב שהופך "עובד" ל-"מלוטש".</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-label="הפרומפט-המלא">
+    <div class="eyebrow">הכל ביחד</div>
+    <h1 class="title-sm">הפרומפט המלא <em>שלי.</em></h1>
+    <div class="code big-code"><span class="k">figma use</span>
+
+<span class="lbl">explain what you need:</span>
+- component from Figma (dev mode <span class="s">→</span> copy link to selection): &lt;link&gt;
+- + the &lt;div&gt; I connected <span class="c">// change it / start the prototype from it</span>
+- what I want to happen: &lt;the flow / the change&gt;  <span class="c">// most focused</span>
+
+<span class="lbl">design system:</span> pull it from the design-system MCP first
+
+<span class="lbl">implement it 1 by 1</span> <span class="c">(you must say it)</span>
+
+<span class="lbl">if needed:</span> use the UI UX Pro Max skill</div>
+  </section>
+
+  <section data-label="annotator">
+    <div class="eyebrow">טיפ</div>
+    <h1 class="title-sm">עבדו עם <em>Figma Annotator.</em></h1>
+    <div class="lede">אני ממליץ להוסיף הערות עם <strong>Annotator</strong> של Figma — Claude יודע לקרוא אותן מצוין, וזה הופך את הכוונה שלכם למדויקת בלי מילה מיותרת.</div>
+  </section>
+
+  <section data-label="שיפור-וחיבור">
+    <div class="eyebrow">בהמשך</div>
+    <h1 class="title-sm">משפרים את העיצוב <em>ומחברים למסכים.</em></h1>
+    <div class="versus">
+      <div class="card accent"><div class="cn">REFINE</div><div class="ct">משפרים את העיצוב</div><div class="cd">איטרציות על המראה, ה-spacing וההתנהגות עד שזה מדויק.</div></div>
+      <div class="card teal"><div class="cn">CONNECT</div><div class="ct">חיבור למסכים הקיימים</div><div class="cd">משלבים בזרימה הקיימת — כולל יצירת <strong>פרוטוטייפ</strong>.</div></div>
+    </div>
+  </section>
+
+  <section data-label="figma-skill-screens">
+    <div class="eyebrow">דו-כיווני</div>
+    <h1 class="title-sm">קוד <em>→ Figma</em> · מעבירים מסכים.</h1>
+    <div class="lede">עובדים מול Claude עם <strong>סקיל ה-Figma</strong> ומבקשים להעביר מסכים. ואם צריך תיקון — מתקנים אותם <strong>ישירות ב-Figma</strong>. הגשר עובד לשני הכיוונים.</div>
+  </section>
+
+  <section class="cover" data-label="סיום">
+    <div class="kicker">design → code · סיכום</div>
+    <h1 class="title-sm">חמישה שלבים, פרומפט אחד —<br><em>Figma הופך לקוד אמיתי.</em></h1>
+    <div class="cover-lede">figma use → explain → design-system → implement 1 by 1 → UI UX Pro Max.</div>
+    <div class="footer"><span>Daniel Boaron · Design&nbsp;AI</span><span>Section 04 · design → code</span></div>
+  </section>
+
+</deck-stage>
+<script src="workshop-bridge.js"></script>
+</body>
+</html>

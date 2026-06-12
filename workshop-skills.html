@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Skills — Design AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<link rel="stylesheet" href="workshop-deck.css">
+<script src="deck-stage.js"></script>
+<style>
+/* ───────── SLIDE 1 · COVER ───────── */
+.s-cover{justify-content:center;padding:140px 160px;position:relative;overflow:hidden;}
+.s-cover .brand{position:absolute;top:80px;right:160px;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:14px;}
+.s-cover .brand .orb{width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 22px var(--ink);}
+.s-cover .stamp{position:absolute;top:80px;left:160px;font-family:var(--mono);font-size:24px;color:var(--w3);letter-spacing:.1em;}
+.s-cover h1.hero{margin-bottom:56px;}
+.s-cover .triplet{display:grid;grid-template-columns:repeat(3,auto);gap:120px;align-items:end;margin-top:80px;}
+.s-cover .triplet .num{font-size:200px;font-weight:900;line-height:.85;letter-spacing:-.05em;}
+.s-cover .triplet .lbl{font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.14em;text-transform:uppercase;margin-top:20px;}
+.s-cover .meta{position:absolute;bottom:80px;right:160px;left:160px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:26px;color:var(--w3);letter-spacing:.1em;padding-top:32px;border-top:1px solid var(--line);}
+
+/* ───────── SLIDE 2 · PROBLEM ───────── */
+.s-problem .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:16px;flex:1;}
+
+/* ───────── SLIDE 3 · ANALOGY ───────── */
+.s-analogy{justify-content:center;}
+.s-analogy .layout{display:grid;grid-template-columns:1fr 1.05fr;gap:80px;align-items:center;flex:1;margin-top:20px;}
+.analogy-visual{display:flex;flex-direction:column;gap:28px;align-self:stretch;justify-content:center;}
+.av-card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:36px 40px;display:flex;align-items:center;gap:32px;}
+.av-card.green{border-color:rgba(0,212,160,.3);background:linear-gradient(180deg,var(--teald) 0%,var(--bg2) 100%);}
+.av-card .av-emoji{font-size:72px;line-height:1;}
+.av-card .av-t{font-size:36px;font-weight:700;color:var(--w);line-height:1.2;}
+.av-card .av-d{font-size:24px;color:var(--w2);line-height:1.5;margin-top:8px;}
+.av-arrow{font-family:var(--mono);font-size:60px;color:var(--w3);text-align:center;line-height:1;}
+.av-arrow .label{display:block;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-top:14px;}
+.analogy-def{display:flex;flex-direction:column;gap:32px;}
+.analogy-def .quote{font-size:48px;font-weight:700;color:var(--w);line-height:1.2;letter-spacing:-.015em;}
+.analogy-def .quote em{font-style:normal;color:var(--ink2);}
+.analogy-def .sub{font-size:28px;color:var(--w2);line-height:1.5;font-weight:300;}
+.analogy-def .sub strong{color:var(--w);font-weight:500;}
+.analogy-def .stamp-card{background:var(--inkd);border:1px solid rgba(99,85,245,.32);border-radius:16px;padding:28px 32px;display:flex;align-items:center;gap:24px;}
+.analogy-def .stamp-card .ic{font-size:48px;}
+.analogy-def .stamp-card .t{font-size:26px;color:var(--w);line-height:1.4;}
+
+/* ───────── SLIDE 4 · PROMPT VS SKILL ───────── */
+.s-versus .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;flex:1;margin-top:20px;align-items:stretch;}
+.vs-col{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:52px 48px;display:flex;flex-direction:column;gap:24px;}
+.vs-col.prompt{border-color:rgba(255,107,80,.22);}
+.vs-col.skill{border-color:rgba(0,212,160,.32);background:linear-gradient(180deg,var(--teald) 0%,var(--bg2) 90%);}
+.vs-col .vs-hd{display:flex;align-items:center;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid var(--line);}
+.vs-col .vs-tag{font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase;}
+.vs-col.prompt .vs-tag{color:var(--coral);}
+.vs-col.skill .vs-tag{color:var(--teal);}
+.vs-col .vs-big{font-size:48px;font-weight:800;color:var(--w);line-height:1.05;letter-spacing:-.02em;}
+.vs-col .vs-rows{display:flex;flex-direction:column;gap:20px;margin-top:8px;}
+.vs-row{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--line);}
+.vs-row:last-child{border-bottom:none;}
+.vs-row .vs-k{font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.08em;text-transform:uppercase;padding-top:4px;}
+.vs-row .vs-v{font-size:26px;color:var(--w);line-height:1.45;}
+
+/* ───────── SLIDE 5 · ANATOMY (folder) ───────── */
+.s-folder .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:24px;flex:1;align-items:stretch;}
+.file-tree{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:36px 38px;font-family:var(--mono);font-size:24px;line-height:1.75;direction:ltr;text-align:left;}
+.file-tree .ft-head{font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--w3);margin-bottom:18px;font-weight:500;}
+.ft-row{display:flex;align-items:center;gap:14px;color:var(--w);}
+.ft-row.must{color:var(--ink2);}
+.ft-row.opt{color:var(--w3);padding-left:32px;font-size:22px;}
+.ft-row .note{margin-left:auto;font-size:22px;color:var(--w3);letter-spacing:.04em;}
+.ft-row .tag{font-size:20px;padding:2px 10px;border-radius:5px;letter-spacing:.1em;text-transform:uppercase;background:rgba(99,85,245,.18);color:var(--ink2);margin-left:14px;}
+.ft-row .tag.opt{background:rgba(255,255,255,.06);color:var(--w3);}
+.ft-row .tag.go{background:rgba(0,212,160,.16);color:var(--teal);}
+.f-rules{display:flex;flex-direction:column;gap:18px;}
+.f-rule{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px 28px;display:grid;grid-template-columns:54px 1fr;gap:18px;align-items:start;}
+.f-rule .fr-n{font-family:var(--mono);font-size:34px;font-weight:700;color:var(--ink2);line-height:1;}
+.f-rule .fr-t{font-size:26px;font-weight:600;color:var(--w);line-height:1.25;margin-bottom:6px;}
+.f-rule .fr-d{font-size:24px;color:var(--w2);line-height:1.45;font-weight:300;}
+.f-rule .fr-d code{font-family:var(--mono);font-size:22px;background:var(--bg3);padding:2px 8px;border-radius:5px;color:var(--w);border:1px solid var(--line);}
+
+/* ───────── SLIDE 6 · TWO TYPES ───────── */
+.s-types .types-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;margin-top:20px;}
+.type-big{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:52px 48px;display:flex;flex-direction:column;gap:24px;position:relative;overflow:hidden;}
+.type-big.workflow{border-color:rgba(99,85,245,.32);background:linear-gradient(180deg,var(--inkd) 0%,var(--bg2) 70%);}
+.type-big.capability{border-color:rgba(0,212,160,.32);background:linear-gradient(180deg,var(--teald) 0%,var(--bg2) 70%);}
+.type-big .tn{font-family:var(--mono);font-size:140px;font-weight:900;color:var(--w3);line-height:.85;letter-spacing:-.04em;opacity:.45;position:absolute;top:32px;left:48px;}
+.type-big.workflow .tn{color:var(--ink2);opacity:.3;}
+.type-big.capability .tn{color:var(--teal);opacity:.3;}
+.type-big .tg{font-family:var(--mono);font-size:24px;letter-spacing:.14em;text-transform:uppercase;}
+.type-big.workflow .tg{color:var(--ink2);}
+.type-big.capability .tg{color:var(--teal);}
+.type-big .tt{font-size:64px;font-weight:800;letter-spacing:-.025em;line-height:1;color:var(--w);}
+.type-big .td{font-size:30px;color:var(--w2);line-height:1.4;font-weight:300;max-width:560px;}
+.type-big .td strong{color:var(--w);font-weight:500;}
+.type-big .ex{margin-top:auto;padding-top:24px;border-top:1px solid var(--line);}
+.type-big .ex-h{font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;}
+.type-big .ex-list{font-size:24px;color:var(--w);line-height:1.65;}
+.s-types .rec{margin-top:32px;padding:24px 32px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);font-size:24px;color:var(--w2);line-height:1.4;display:flex;align-items:center;gap:20px;}
+.s-types .rec .rk{font-family:var(--mono);color:var(--ink2);font-size:22px;letter-spacing:.1em;text-transform:uppercase;}
+
+/* ───────── SLIDE 7 · SMART LOADING ───────── */
+.s-anatomy .layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;flex:1;margin-top:24px;align-items:center;}
+.stack-diag{display:flex;flex-direction:column;gap:18px;}
+.layer{border-radius:18px;padding:32px 36px;display:flex;justify-content:space-between;align-items:center;gap:32px;}
+.layer .l-n{font-family:var(--mono);font-size:22px;letter-spacing:.1em;opacity:.75;}
+.layer .l-t{font-size:32px;font-weight:700;line-height:1.15;margin-top:6px;}
+.layer .l-d{font-family:var(--mono);font-size:22px;margin-top:8px;opacity:.7;}
+.layer .l-tag{font-family:var(--mono);font-size:22px;letter-spacing:.1em;text-transform:uppercase;padding:10px 18px;border-radius:8px;white-space:nowrap;}
+.layer.meta{background:var(--inkd);border:2px solid rgba(99,85,245,.55);color:var(--w);}
+.layer.meta .l-n{color:var(--ink2);} .layer.meta .l-tag{background:rgba(99,85,245,.22);color:var(--ink2);}
+.layer.body{background:var(--teald);border:1px solid rgba(0,212,160,.32);color:var(--w);margin:0 28px;}
+.layer.body .l-n{color:var(--teal);} .layer.body .l-tag{background:rgba(0,212,160,.16);color:var(--teal);}
+.layer.res{background:var(--amberd);border:1px solid rgba(240,165,0,.28);color:var(--w);margin:0 56px;}
+.layer.res .l-n{color:var(--amber);} .layer.res .l-tag{background:rgba(240,165,0,.18);color:var(--amber);}
+
+/* ───────── SLIDE 8 · WHEN TO BUILD ───────── */
+.s-when .when-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;margin-top:24px;}
+.when-card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:48px 44px;display:flex;flex-direction:column;gap:22px;}
+.when-card.yes{border-color:rgba(0,212,160,.3);}
+.when-card.no{border-color:rgba(255,107,80,.28);}
+.when-card .wh{font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase;padding-bottom:22px;border-bottom:1px solid var(--line);}
+.when-card.yes .wh{color:var(--teal);}
+.when-card.no .wh{color:var(--coral);}
+.when-card ul{list-style:none;display:flex;flex-direction:column;gap:18px;}
+.when-card li{font-size:28px;line-height:1.4;color:var(--w);display:flex;gap:18px;align-items:flex-start;}
+.when-card li::before{content:"";width:10px;height:10px;border-radius:50%;margin-top:13px;flex-shrink:0;}
+.when-card.yes li::before{background:var(--teal);}
+.when-card.no li::before{background:var(--coral);opacity:.5;}
+.when-card.no li{color:var(--w2);}
+
+/* ───────── SLIDE 9 · BUILD METHODOLOGY (HERO) ───────── */
+.s-method .m-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px;flex:1;align-items:stretch;}
+.m-step{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:36px 32px;display:flex;flex-direction:column;gap:18px;position:relative;}
+.m-step .mn{font-family:var(--mono);font-size:80px;font-weight:900;line-height:.85;color:var(--w3);letter-spacing:-.04em;}
+.m-step .mt{font-size:30px;font-weight:800;line-height:1.05;color:var(--w);}
+.m-step .md{font-size:23px;line-height:1.45;color:var(--w2);}
+.m-step.final{border-color:rgba(0,212,160,.45);background:linear-gradient(180deg,var(--teald) 0%,var(--bg2) 80%);}
+.m-step.final .mn{color:var(--teal);}
+.m-step.final .mt{color:var(--teal);}
+.m-step .prompt-q{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:20px;color:var(--w3);line-height:1.5;direction:rtl;}
+.m-step .prompt-q strong{color:var(--w);font-weight:500;}
+.method-quote{margin-top:32px;padding:32px 40px;background:var(--inkd);border:1px solid rgba(99,85,245,.32);border-radius:18px;font-size:30px;line-height:1.4;color:var(--w);font-weight:300;}
+.method-quote strong{color:var(--ink2);font-weight:600;}
+.method-quote em{font-style:normal;color:var(--w);font-weight:500;}
+
+/* ───────── SLIDE 10 · CATALOGS ───────── */
+.s-catalogs .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:24px;flex:1;}
+.cat-card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:44px 38px;display:flex;flex-direction:column;gap:18px;}
+.cat-card.c1{border-color:rgba(99,85,245,.32);}
+.cat-card.c2{border-color:rgba(0,212,160,.28);}
+.cat-card.c3{border-color:rgba(240,165,0,.3);}
+.cat-card .cn{font-family:var(--mono);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--w3);}
+.cat-card.c1 .cn{color:var(--ink2);}
+.cat-card.c2 .cn{color:var(--teal);}
+.cat-card.c3 .cn{color:var(--amber);}
+.cat-card .cname{font-size:48px;font-weight:800;color:var(--w);line-height:1;letter-spacing:-.02em;direction:ltr;text-align:right;}
+.cat-card .curl{font-family:var(--mono);font-size:22px;color:var(--w3);direction:ltr;text-align:right;letter-spacing:.02em;}
+.cat-card .cd{font-size:24px;color:var(--w2);line-height:1.45;font-weight:300;}
+.cat-card .cd strong{color:var(--w);font-weight:500;}
+.cat-card .ctag{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.08em;text-transform:uppercase;}
+.cat-card.c1 .ctag{color:var(--ink2);}
+.cat-card.c2 .ctag{color:var(--teal);}
+.cat-card.c3 .ctag{color:var(--amber);}
+.s-catalogs .notebar{margin-top:28px;padding:22px 32px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;font-size:24px;color:var(--w2);display:flex;align-items:center;gap:20px;}
+.s-catalogs .notebar .nbk{font-family:var(--mono);color:var(--coral);font-size:22px;letter-spacing:.1em;text-transform:uppercase;}
+
+/* ───────── SLIDE 11 · PLATFORMS ───────── */
+.s-platforms .p-head{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:24px;flex:1;}
+.p-card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:36px 32px;display:flex;flex-direction:column;gap:18px;}
+.p-card.app{border-color:rgba(99,85,245,.42);background:linear-gradient(180deg,var(--inkd) 0%,var(--bg2) 80%);}
+.p-card.cc{border-color:rgba(0,212,160,.32);background:linear-gradient(180deg,var(--teald) 0%,var(--bg2) 80%);}
+.p-card.term{border-color:rgba(240,165,0,.28);background:linear-gradient(180deg,var(--amberd) 0%,var(--bg2) 80%);}
+.p-card .p-tag{font-family:var(--mono);font-size:22px;letter-spacing:.14em;text-transform:uppercase;}
+.p-card.app .p-tag{color:var(--ink2);}
+.p-card.cc .p-tag{color:var(--teal);}
+.p-card.term .p-tag{color:var(--amber);}
+.p-card .p-name{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--w);}
+.p-card .p-sub{font-size:22px;color:var(--w2);line-height:1.4;font-weight:300;margin-top:-4px;}
+.p-card ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.p-card ul li{font-size:22px;line-height:1.4;color:var(--w);padding-right:24px;position:relative;}
+.p-card ul li::before{content:"";position:absolute;right:0;top:11px;width:12px;height:2px;background:currentColor;opacity:.6;}
+.p-card .p-for{font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.04em;padding-top:14px;border-top:1px solid var(--line);line-height:1.45;margin-top:auto;}
+.p-card .p-for strong{display:block;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--w3);margin-bottom:6px;font-weight:500;}
+.s-platforms .p-summary{margin-top:24px;padding:22px 32px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;font-size:24px;color:var(--w2);}
+.s-platforms .p-summary strong{color:var(--w);font-weight:500;}
+
+/* ───────── SLIDE 12 · SECURITY ───────── */
+.s-security .sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;margin-top:20px;}
+.sec-card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:44px 42px;display:flex;flex-direction:column;gap:22px;}
+.sec-card.risk{border-color:rgba(255,107,80,.32);background:linear-gradient(180deg,var(--corald) 0%,var(--bg2) 90%);}
+.sec-card.safe{border-color:rgba(0,212,160,.32);background:linear-gradient(180deg,var(--teald) 0%,var(--bg2) 90%);}
+.sec-card .sh{font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase;padding-bottom:20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;}
+.sec-card.risk .sh{color:var(--coral);}
+.sec-card.safe .sh{color:var(--teal);}
+.sec-card ul{list-style:none;display:flex;flex-direction:column;gap:14px;}
+.sec-card li{font-size:24px;line-height:1.4;color:var(--w);display:flex;gap:16px;align-items:flex-start;}
+.sec-card li .mark{font-family:var(--mono);font-size:22px;font-weight:700;width:24px;flex-shrink:0;padding-top:2px;}
+.sec-card.risk li .mark{color:var(--coral);}
+.sec-card.safe li .mark{color:var(--teal);}
+.sec-card .rule{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-size:24px;color:var(--w);line-height:1.4;font-weight:500;}
+
+/* ───────── SLIDE 13 · 5 SKILLS ───────── */
+.s-examples .ex-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:24px;flex:1;}
+.ex-card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:32px 28px;display:flex;flex-direction:column;gap:16px;position:relative;}
+.ex-card .tag{font-family:var(--mono);font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);}
+.ex-card .nm{font-family:var(--mono);font-size:24px;font-weight:600;color:var(--w);letter-spacing:-.01em;direction:ltr;text-align:right;line-height:1.15;}
+.ex-card .ds{font-size:22px;line-height:1.45;color:var(--w2);}
+.ex-card .kind{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:20px;color:var(--w3);letter-spacing:.08em;text-transform:uppercase;}
+.ex-card.e1{border-color:rgba(99,85,245,.32);}
+.ex-card.e1 .tag,.ex-card.e1 .kind{color:var(--ink2);}
+.ex-card.e2{border-color:rgba(0,212,160,.28);}
+.ex-card.e2 .tag,.ex-card.e2 .kind{color:var(--teal);}
+.ex-card.e3{border-color:rgba(240,165,0,.28);}
+.ex-card.e3 .tag,.ex-card.e3 .kind{color:var(--amber);}
+.ex-card.e4{border-color:rgba(148,136,255,.28);}
+.ex-card.e4 .tag,.ex-card.e4 .kind{color:#b8b0ff;}
+.ex-card.e5{border-color:rgba(255,107,80,.26);}
+.ex-card.e5 .tag,.ex-card.e5 .kind{color:var(--coral);}
+.s-examples .pers-note{margin-top:24px;padding:24px 32px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;font-size:24px;color:var(--w2);display:flex;align-items:center;gap:20px;}
+.s-examples .pers-note .pk{font-family:var(--mono);color:var(--ink2);font-size:22px;letter-spacing:.1em;text-transform:uppercase;}
+
+/* ───────── SLIDE 14 · PERSONAL SKILL ───────── */
+.s-personal{justify-content:center;}
+.s-personal .layout{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;flex:1;margin-top:20px;align-items:center;}
+.personal-left{display:flex;flex-direction:column;gap:32px;}
+.personal-left .big{font-size:60px;font-weight:800;line-height:1.05;color:var(--w);letter-spacing:-.02em;}
+.personal-left .big em{font-style:normal;color:var(--ink2);}
+.personal-left .desc{font-size:28px;color:var(--w2);line-height:1.5;font-weight:300;}
+.personal-left .desc strong{color:var(--w);font-weight:500;}
+.personal-left .prompt-box{background:var(--inkd);border:1px solid rgba(99,85,245,.32);border-radius:16px;padding:28px 32px;}
+.personal-left .prompt-box .pl{font-family:var(--mono);font-size:22px;color:var(--ink2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;}
+.personal-left .prompt-box .pt{font-size:26px;color:var(--w);line-height:1.5;font-weight:400;}
+.personal-right{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:48px 44px;display:flex;flex-direction:column;gap:18px;}
+.personal-right .ph{font-family:var(--mono);font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);padding-bottom:18px;border-bottom:1px solid var(--line);}
+.personal-right ul{list-style:none;display:flex;flex-direction:column;gap:14px;}
+.personal-right li{font-size:24px;color:var(--w);line-height:1.4;display:flex;gap:16px;align-items:flex-start;}
+.personal-right li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink2);margin-top:11px;flex-shrink:0;}
+
+/* ───────── SLIDE 15 · CLOSING ───────── */
+.s-close{justify-content:center;align-items:center;text-align:center;padding:160px;}
+.s-close h1{font-size:104px;font-weight:900;line-height:1.05;letter-spacing:-.025em;margin-bottom:40px;max-width:1500px;}
+.s-close h1 em{font-style:normal;color:var(--ink2);}
+.s-close .cl-lede{font-size:36px;font-weight:300;line-height:1.4;color:var(--w2);max-width:1200px;}
+.s-close .cl-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px;width:100%;max-width:1400px;}
+.cl-step{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:44px 36px;text-align:right;display:flex;flex-direction:column;gap:14px;}
+.cl-step .cs-n{font-family:var(--mono);font-size:24px;color:var(--ink2);font-weight:500;letter-spacing:.1em;}
+.cl-step .cs-t{font-size:36px;font-weight:800;color:var(--w);line-height:1.1;letter-spacing:-.015em;}
+.cl-step .cs-d{font-size:22px;color:var(--w2);line-height:1.5;}
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+<!-- ══ 1 · COVER ══ -->
+<section data-label="פתיחה" class="s-cover">
+  <div class="brand"><span class="orb"></span><span>Claude Skills</span></div>
+  <div class="stamp">Designers Build · 2026</div>
+
+  <h1 class="hero">
+    היכרות עם<br>
+    <em>Claude Skills</em>
+  </h1>
+
+  <div class="lede" style="max-width:1100px;font-size:38px;">
+    תלמדו את קלוד לעבוד בדיוק כמוכם&nbsp;— <strong>פעם אחת.</strong><br>
+    מהרגע הזה, הוא יודע.
+  </div>
+
+  <div class="triplet">
+    <div>
+      <div class="num" style="color:var(--ink2);">1</div>
+      <div class="lbl">SKILL.md</div>
+    </div>
+    <div>
+      <div class="num" style="color:var(--teal);">∞</div>
+      <div class="lbl">תוצרים עקביים</div>
+    </div>
+    <div>
+      <div class="num" style="color:var(--w2);">0</div>
+      <div class="lbl">הסברים חוזרים</div>
+    </div>
+  </div>
+
+  <div class="meta">
+    <span>דניאל בוארון</span>
+    <span>01 / 16</span>
+  </div>
+</section>
+
+<!-- ══ 2 · THE PROBLEM ══ -->
+<section data-label="הבעיה" class="s-problem">
+  <div class="kicker">01 / הבעיה</div>
+  <h1 class="title">כל שיחה מתחילה מ<em>אפס</em>.</h1>
+  <div class="lede" style="max-width:1500px;">
+    קלוד מבריק — אבל לא זוכר מי אתם, איך אתם עובדים, מה ה-voice של המוצר שלכם,<br>או מה כללי הכתיבה בצוות. כל בקשה דורשת להסביר הכל מחדש.
+  </div>
+
+  <div class="split">
+    <div class="panel bad">
+      <div class="phead"><span>בלי Skill</span><span>A</span></div>
+      <div class="msg user">
+        <span class="role">אתם</span>
+        "תייצר הצעת מחיר לסדנת AI לחברת Acme. 3 מפגשים, מחיר X לכל אחד. PDF בעברית RTL, פונט Heebo, הלוגו שלי בראש, צבעי המותג, 2 נתיבים לבחירה (בסיסי/מורחב), HTML שמייצא דרך Puppeteer, ו..."
+      </div>
+      <div>
+        <div class="time">35 דק'</div>
+        <div class="time-lbl">ניסוח חוזר של פורמט והנחיות</div>
+      </div>
+    </div>
+
+    <div class="panel good">
+      <div class="phead"><span>עם Skill</span><span>B</span></div>
+      <div class="msg user">
+        <span class="role">אתם</span>
+        "תייצר הצעה לסדנת AI לחברת Acme."
+      </div>
+      <div>
+        <div class="time">30 שניות</div>
+        <div class="time-lbl">PDF מוכן בפורמט שלי</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 3 · ANALOGY ══ -->
+<section data-label="האנלוגיה" class="s-analogy">
+  <div class="kicker">02 / מה זה בעצם</div>
+  <h1 class="title-sm">סקיל = <em>לאמן עובד חדש.</em> פעם אחת.</h1>
+
+  <div class="layout">
+    <div class="analogy-visual">
+      <div class="av-card">
+        <div class="av-emoji">👤</div>
+        <div>
+          <div class="av-t">עובד חדש ביום הראשון</div>
+          <div class="av-d">לא יודע איך הצוות עובד, מה הסגנון, מה החוקים</div>
+        </div>
+      </div>
+      <div class="av-arrow">
+        ↓
+        <span class="label">אונבורדינג · פעם אחת</span>
+      </div>
+      <div class="av-card green">
+        <div class="av-emoji">⚡</div>
+        <div>
+          <div class="av-t">עובד שיודע איך לעבוד</div>
+          <div class="av-d">מקבל משימה — יודע בדיוק מה לעשות, ללא הסברים</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="analogy-def">
+      <div class="quote">
+        Skill הוא סט הוראות שמלמד את <em>קלוד</em> לטפל במשימה ספציפית — פעם אחת. ולתמיד.
+      </div>
+      <div class="sub">
+        במקום להסביר בכל שיחה איך אתם עובדים, אתם <strong>כותבים את זה פעם אחת לקובץ SKILL.md</strong> — וקלוד טוען אותו אוטומטית בכל פעם שיש משימה רלוונטית.
+      </div>
+      <div class="stamp-card">
+        <div class="ic">💡</div>
+        <div class="t">זה <strong>אונבורדינג קבוע</strong> לקלוד — לא הסבר חד־פעמי שנעלם בסוף השיחה.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 4 · PROMPT VS SKILL ══ -->
+<section data-label="פרומפט-vs-סקיל" class="s-versus">
+  <div class="kicker">03 / ההבדל החשוב</div>
+  <h1 class="title-sm">פרומפט הוא <em>בקשה.</em> סקיל הוא <em>זיכרון.</em></h1>
+
+  <div class="vs-grid">
+    <div class="vs-col prompt">
+      <div class="vs-hd">
+        <div class="vs-tag">פרומפט</div>
+        <div class="vs-tag">חד־פעמי</div>
+      </div>
+      <div class="vs-big">בקשה אחת,<br>בשיחה אחת.</div>
+      <div class="vs-rows">
+        <div class="vs-row"><div class="vs-k">תוקף</div><div class="vs-v">תקף רק לשיחה הנוכחית. נעלם בסיום.</div></div>
+        <div class="vs-row"><div class="vs-k">הפעלה</div><div class="vs-v">ידנית — אתם כותבים אותו בכל פעם.</div></div>
+        <div class="vs-row"><div class="vs-k">עקביות</div><div class="vs-v">תלוי בניסוח שלכם. שונה בכל שיחה.</div></div>
+        <div class="vs-row"><div class="vs-k">מתאים ל</div><div class="vs-v">משימה חד־פעמית, מחקר, ניסוי.</div></div>
+      </div>
+    </div>
+
+    <div class="vs-col skill">
+      <div class="vs-hd">
+        <div class="vs-tag">סקיל</div>
+        <div class="vs-tag">קבוע</div>
+      </div>
+      <div class="vs-big">ידע מתמשך<br>שמופעל אוטומטית.</div>
+      <div class="vs-rows">
+        <div class="vs-row"><div class="vs-k">תוקף</div><div class="vs-v">לתמיד. בכל שיחה, בכל פרויקט.</div></div>
+        <div class="vs-row"><div class="vs-k">הפעלה</div><div class="vs-v">אוטומטית — קלוד מזהה לבד מתי.</div></div>
+        <div class="vs-row"><div class="vs-k">עקביות</div><div class="vs-v">100%. תוצר זהה גם בין אנשים בצוות.</div></div>
+        <div class="vs-row"><div class="vs-k">מתאים ל</div><div class="vs-v">משימה חוזרת, סטנדרט צוותי, פורמט קבוע.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 5 · TWO TYPES (promoted from 6, click-to-dim splitter) ══ -->
+<style>
+section[data-label="שני-סוגים"] [data-skill-card]{cursor:pointer;transition:opacity .5s ease;}
+section[data-label="שני-סוגים"] [data-skill-card].dim{opacity:.22;}
+</style>
+<section data-label="שני-סוגים" class="s-types">
+  <div class="kicker">04 / שני סוגי סקילים</div>
+  <h1 class="title-sm">בכל הסקילים שתפגשו — יש <em>רק שני סוגים.</em></h1>
+
+  <div class="types-grid">
+    <div class="type-big workflow" data-skill-card>
+      <div class="tn">01</div>
+      <div class="tg">Context Skill · פשוט</div>
+      <div class="tt">יודע פורמט — ובונה אותו</div>
+      <div class="td">
+        נותן לקלוד <strong>ידע על הפורמט שלך</strong> — תבנית, לוגו, צבעים, מבנה.<br>
+        קלוד מקבל בקשה ומחזיר תוצר מוכן. עובד בכל פלטפורמה.
+      </div>
+      <div class="ex">
+        <div class="ex-h">דוגמה · workshop-proposal</div>
+        <div class="ex-list">
+          הצעת מחיר לסדנת AI · PDF מעוצב בעברית<br>
+          לוגו, צבעי מותג, 2 נתיבים לבחירה
+        </div>
+      </div>
+    </div>
+
+    <div class="type-big capability" data-skill-card>
+      <div class="tn">02</div>
+      <div class="tg">Action Skill · מורכב</div>
+      <div class="tt">גם מבצע — לא רק יודע</div>
+      <div class="td">
+        סקיל ux-writing משודרג — קורא frame ב-<strong>Figma דרך MCP</strong>, ומעדכן את ה-copy ישירות במסך.<br>
+        רץ ב-Claude Code.
+      </div>
+      <div class="ex">
+        <div class="ex-h">דוגמה · ux-writing + Figma MCP</div>
+        <div class="ex-list">
+          מקבל frame → מתקן את כל ה-copy על המסך<br>
+          ומחזיר מסך מעודכן — אוטומטית
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rec">
+    <span class="rk">המלצה</span>
+    <span>מתחילים מ-<strong>Context</strong> — פשוט, מיידי, ידע טהור. משדרגים ל-<strong>Action</strong> כשרוצים שהסקיל גם יבצע: יעדכן Figma, יריץ קוד, יחבר API.</span>
+  </div>
+</section>
+<script>
+/* Click on a type-big card dims it (and the other stays bright).
+ * Pass 1: click 02 (Action) → focus on Context → dive to slide 6 (workshop-proposal).
+ * Pass 2: return, click 01 (Context) → focus on Action → dive to slide 6 (ux-writing). */
+(function(){
+  document.querySelectorAll('section[data-label="שני-סוגים"] [data-skill-card]').forEach(function(c){
+    c.addEventListener('click', function(){ c.classList.toggle('dim'); });
+  });
+})();
+</script>
+
+<!-- ══ 6 · ANATOMY / FOLDER (was 5, now workshop-proposal example) ══ -->
+<section data-label="מבנה-תיקיה" class="s-folder">
+  <div class="kicker">05 / מבנה תיקייה · context skill</div>
+  <h1 class="title-sm">תיקייה עם <em>קובץ אחד חובה.</em> השאר אופציונלי.</h1>
+
+  <div class="f-grid">
+    <div class="file-tree">
+      <div class="ft-head">workshop-proposal/</div>
+      <div class="ft-row must">📄 SKILL.md <span class="note">המוח — YAML + הוראות</span><span class="tag">חובה</span></div>
+      <div class="ft-row" style="margin-top:14px;color:var(--ink2);">📁 references/ <span class="note">ידע, תבניות, נכסים</span><span class="tag opt">אופציונלי</span></div>
+      <div class="ft-row opt">└ html-template-base.html</div>
+      <div class="ft-row opt">└ value-propositions.md</div>
+      <div class="ft-row opt">└ designai-logo-svg.txt</div>
+      <div class="ft-row" style="margin-top:14px;color:var(--ink2);">📁 scripts/ <span class="note">קוד להרצה — py · js · bash</span><span class="tag opt">אופציונלי</span></div>
+      <div class="ft-row opt">└ docx-template.js</div>
+    </div>
+
+    <div class="f-rules">
+      <div class="f-rule">
+        <div class="fr-n">01</div>
+        <div>
+          <div class="fr-t">SKILL.md תמיד בשורש</div>
+          <div class="fr-d">לא בתת-תיקייה. בלעדיו קלוד לא ידע שהסקיל קיים.</div>
+        </div>
+      </div>
+      <div class="f-rule">
+        <div class="fr-n">02</div>
+        <div>
+          <div class="fr-t">שאר הקבצים — Lazy Load</div>
+          <div class="fr-d"><code>references/</code> ו-<code>scripts/</code> נטענים <strong>רק כשצריך</strong>. שמרו עליהם קצרים וממוקדים.</div>
+        </div>
+      </div>
+      <div class="f-rule">
+        <div class="fr-n">03</div>
+        <div>
+          <div class="fr-t">scripts אופציונליים — אבל רצים בפועל</div>
+          <div class="fr-d">קוד <code>.py</code>/<code>.js</code>/<code>.sh</code> רץ באמת ב-Claude Code. דרך מצוינת להוציא עבודה דטרמיניסטית מה-LLM.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DEMO VIDEO — workshop-proposal in action (full-screen) ══ -->
+<section data-label="וידאו · workshop-proposal בפעולה" class="s-video">
+  <video id="vid-proposal-skill" src="https://github.com/danielboaron23/designers-build-summary/releases/download/videos-v1/workshop-proposal-demo.mp4" preload="metadata" loop muted playsinline></video>
+</section>
+<script>
+/* workshop-proposal demo video — full-screen, click toggles play/pause,
+ * auto-plays on slide-enter and pauses on slide-leave. */
+(function(){
+  var v = document.getElementById('vid-proposal-skill'); if (!v) return;
+  var LABEL = 'וידאו · workshop-proposal בפעולה';
+  function activeIsMine(){
+    var d = document.querySelector('deck-stage'); if (!d) return false;
+    var c = d.children;
+    for (var i = 0; i < c.length; i++) {
+      if (c[i].tagName === 'SECTION' && c[i].hasAttribute('data-deck-active')) {
+        return c[i].getAttribute('data-label') === LABEL;
+      }
+    }
+    return false;
+  }
+  function sync(){
+    if (activeIsMine()) {
+      try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch(e){}
+    } else {
+      try { v.pause(); } catch(e){}
+    }
+  }
+  var deck = document.querySelector('deck-stage');
+  if (deck) deck.addEventListener('slidechange', sync);
+  v.addEventListener('click', function(){ if (v.paused) v.play(); else v.pause(); });
+  setTimeout(sync, 300);
+})();
+</script>
+
+<!-- ══ 7 · ANATOMY / FOLDER — ACTION SKILL (viber-ux-copy, green theme) ══ -->
+<style>
+section[data-label="מבנה-תיקיה-action"] .ft-head{color:var(--teal);}
+section[data-label="מבנה-תיקיה-action"] .ft-row.must{color:var(--teal);}
+section[data-label="מבנה-תיקיה-action"] .ft-row.must .tag{background:rgba(0,212,160,.16);color:var(--teal);border-color:rgba(0,212,160,.3);}
+</style>
+<section data-label="מבנה-תיקיה-action" class="s-folder">
+  <div class="kicker">06 / מבנה תיקייה · action skill</div>
+  <h1 class="title-sm">סקיל עם <em>ידיים</em> — Figma MCP.</h1>
+
+  <div class="f-grid">
+    <div class="file-tree">
+      <div class="ft-head">viber-ux-copy/</div>
+      <div class="ft-row must">📄 SKILL.md <span class="note">המוח — YAML + הוראות</span><span class="tag">חובה</span></div>
+      <div class="ft-row" style="margin-top:14px;color:var(--teal);">📁 references/ <span class="note">style guide + תבנית audit</span><span class="tag opt">אופציונלי</span></div>
+      <div class="ft-row opt">└ viber-style-guide.md</div>
+      <div class="ft-row opt">└ audit-template.md</div>
+      <div class="ft-row" style="margin-top:14px;color:var(--teal);">📁 scripts/ <span class="note">קוד להרצה — py · js · bash</span><span class="tag opt">אופציונלי</span></div>
+      <div class="ft-row opt">└ apply-figma-fixes.js</div>
+      <div class="ft-row opt">└ score-copy.py</div>
+      <div class="ft-row" style="margin-top:14px;color:var(--teal);">📁 assets/ <span class="note">תבניות · לוגואים · datasets</span><span class="tag opt">אופציונלי</span></div>
+      <div class="ft-row opt">└ viber-logo.svg</div>
+      <div class="ft-row opt">└ audit-report.html</div>
+    </div>
+
+    <div class="f-rules">
+      <div class="f-rule">
+        <div class="fr-n">01</div>
+        <div>
+          <div class="fr-t">SKILL.md תמיד בשורש</div>
+          <div class="fr-d">לא בתת-תיקייה. בלעדיו קלוד לא ידע שהסקיל קיים.</div>
+        </div>
+      </div>
+      <div class="f-rule">
+        <div class="fr-n">02</div>
+        <div>
+          <div class="fr-t">שאר הקבצים — Lazy Load</div>
+          <div class="fr-d"><code>references/</code> ו-<code>scripts/</code> נטענים <strong>רק כשצריך</strong>. שמרו עליהם קצרים וממוקדים.</div>
+        </div>
+      </div>
+      <div class="f-rule">
+        <div class="fr-n">03</div>
+        <div>
+          <div class="fr-t">scripts אופציונליים — אבל רצים בפועל</div>
+          <div class="fr-d">קוד <code>.py</code>/<code>.js</code>/<code>.sh</code> רץ באמת ב-Claude Code. דרך מצוינת להוציא עבודה דטרמיניסטית מה-LLM.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 8 · DEMO VIDEO — viber-ux-copy in action (full-screen) ══ -->
+<style>
+section.s-video{padding:0 !important;position:relative;overflow:hidden;background:#000;}
+section.s-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer;display:block;}
+</style>
+<section data-label="וידאו · viber-ux-copy בפעולה" class="s-video">
+  <video id="vid-viber-skill" src="https://github.com/danielboaron23/designers-build-summary/releases/download/videos-v1/viber-skill-demo.mp4" preload="metadata" loop muted playsinline></video>
+</section>
+<script>
+/* viber-ux-copy demo video — full-screen, click toggles play/pause,
+ * auto-plays on slide-enter and pauses on slide-leave. */
+(function(){
+  var v = document.getElementById('vid-viber-skill'); if (!v) return;
+  var LABEL = 'וידאו · viber-ux-copy בפעולה';
+  function activeIsMine(){
+    var d = document.querySelector('deck-stage'); if (!d) return false;
+    var c = d.children;
+    for (var i = 0; i < c.length; i++) {
+      if (c[i].tagName === 'SECTION' && c[i].hasAttribute('data-deck-active')) {
+        return c[i].getAttribute('data-label') === LABEL;
+      }
+    }
+    return false;
+  }
+  function sync(){
+    if (activeIsMine()) {
+      try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch(e){}
+    } else {
+      try { v.pause(); } catch(e){}
+    }
+  }
+  var deck = document.querySelector('deck-stage');
+  if (deck) deck.addEventListener('slidechange', sync);
+  v.addEventListener('click', function(){ if (v.paused) v.play(); else v.pause(); });
+  setTimeout(sync, 300);
+})();
+</script>
+
+<!-- ══ 9 · SMART LOADING ══ -->
+<section data-label="טעינה-חכמה" class="s-anatomy">
+  <div class="kicker">07 / טעינה חכמה</div>
+  <h1 class="title-sm">100 סקילים — <em>לא יחנקו את הקונטקסט.</em></h1>
+  <div class="lede" style="max-width:1500px;">
+    קלוד טוען רק מה שצריך, רק כשצריך. שלוש שכבות — כל שכבה נפתחת רק אם המקודמת התאימה.
+  </div>
+
+  <div class="layout">
+    <div class="stack-diag">
+      <div class="layer meta">
+        <div>
+          <div class="l-n">שכבה 01</div>
+          <div class="l-t">Metadata</div>
+          <div class="l-d">name + description · ~30-50 מילים</div>
+        </div>
+        <div class="l-tag">תמיד פעיל</div>
+      </div>
+      <div class="layer body">
+        <div>
+          <div class="l-n">שכבה 02</div>
+          <div class="l-t">SKILL.md body</div>
+          <div class="l-d">Steps · Examples · Rules</div>
+        </div>
+        <div class="l-tag">בהפעלה</div>
+      </div>
+      <div class="layer res">
+        <div>
+          <div class="l-n">שכבה 03</div>
+          <div class="l-t">Resources</div>
+          <div class="l-d">scripts · references · assets</div>
+        </div>
+        <div class="l-tag">לפי צורך</div>
+      </div>
+    </div>
+
+    <div class="code"><span class="c">--- (always loaded · ~50 words)</span>
+<span class="k">name:</span> <span class="s">ux-writing</span>
+<span class="k">description:</span>
+  <span class="s">Writes UX copy in our product voice.</span>
+  <span class="s">Triggers: "microcopy", "UX copy",</span>
+  <span class="s">"button label", "empty state".</span>
+<span class="c">--- (loaded on match)</span>
+
+<span class="c">## Steps</span>
+### <span class="k">1.</span> Read screen context
+### <span class="k">2.</span> Apply voice &amp; tone rules
+### <span class="k">3.</span> Draft copy (2-3 variants)
+### <span class="k">4.</span> Update the Figma frame (Action)</div>
+  </div>
+</section>
+
+<!-- ══ 8 · WHEN TO BUILD ══ -->
+<section data-label="מתי-לבנות" class="s-when">
+  <div class="kicker">08 / מתי כדאי</div>
+  <h1 class="title-sm">מתי לבנות Skill — <em>ומתי לא.</em></h1>
+  <div class="lede" style="max-width:1500px;">לא כל משימה ראויה ל-Skill. הכלל: אם עשיתם אותה <strong>שלוש פעמים</strong> — הגיע הזמן לתעד.</div>
+
+  <div class="when-grid">
+    <div class="when-card yes">
+      <div class="wh">בנו Skill כאשר...</div>
+      <ul>
+        <li>המשימה חוזרת על עצמה ברוב הפרויקטים</li>
+        <li>יש voice/טון קבוע של המוצר שכותבים בו שוב ושוב</li>
+        <li>הסבר הדרישות לוקח יותר זמן מאשר הביצוע</li>
+        <li>רוצים שהתוצר ייראה זהה גם בין חברי הצוות</li>
+      </ul>
+    </div>
+    <div class="when-card no">
+      <div class="wh">דלגו על Skill כאשר...</div>
+      <ul>
+        <li>זו משימה חד־פעמית או מחקרית</li>
+        <li>הדרישות משתנות בין בקשה לבקשה</li>
+        <li>מספיק prompt קצר בשיחה הנוכחית</li>
+        <li>אין עדיין דוגמת פלט שאתם מרוצים ממנה</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 9 · BUILD METHODS — TWO WAYS (hub before each method) ══ -->
+<style>
+section[data-label="איך-בונים-2-דרכים"] .how-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;margin-top:32px;}
+section[data-label="איך-בונים-2-דרכים"] .how-card{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:46px 42px;display:flex;flex-direction:column;gap:18px;}
+section[data-label="איך-בונים-2-דרכים"] .how-card.focus{border-color:rgba(0,212,160,.4);background:linear-gradient(180deg,rgba(0,212,160,.06) 0%,var(--bg2) 100%);}
+section[data-label="איך-בונים-2-דרכים"] .hn{font-family:var(--mono);font-size:24px;color:var(--w3);font-weight:600;}
+section[data-label="איך-בונים-2-דרכים"] .how-card.focus .hn{color:var(--teal);}
+section[data-label="איך-בונים-2-דרכים"] .hg{font-family:var(--mono);font-size:22px;color:var(--ink2);letter-spacing:.12em;text-transform:uppercase;}
+section[data-label="איך-בונים-2-דרכים"] .how-card.focus .hg{color:var(--teal);}
+section[data-label="איך-בונים-2-דרכים"] .ht{font-size:54px;font-weight:800;color:var(--w);line-height:1.05;letter-spacing:-.02em;}
+section[data-label="איך-בונים-2-דרכים"] .hd{font-size:24px;line-height:1.5;color:var(--w2);font-weight:300;}
+section[data-label="איך-בונים-2-דרכים"] .hd strong{color:var(--w);font-weight:500;}
+section[data-label="איך-בונים-2-דרכים"] .hs{margin-top:auto;font-family:var(--mono);font-size:18px;color:var(--w3);letter-spacing:.05em;padding-top:16px;border-top:1px solid var(--line);}
+section[data-label="איך-בונים-2-דרכים"] .how-card.focus .hs{color:var(--teal);}
+section[data-label="איך-בונים-2-דרכים"] .elem-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+section[data-label="איך-בונים-2-דרכים"] .elem-chip{font-family:var(--mono);font-size:14px;padding:3px 9px;border-radius:5px;background:rgba(0,212,160,.12);color:var(--teal);border:1px solid rgba(0,212,160,.25);}
+</style>
+<section data-label="איך-בונים-2-דרכים" class="s-method-hub">
+  <div class="kicker">09 / איך בונים סקיל?</div>
+  <h1 class="title-sm">שתי דרכים. <em>שתיהן עובדות.</em></h1>
+
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="hn">01</div>
+      <div class="hg">דרך 1 · מהמעשה</div>
+      <div class="ht">תעשה — תסכם.</div>
+      <div class="hd">
+        עשיתם תהליך. ניהלתם שיחה. <strong>אהבתם את התוצאה.</strong> ועכשיו אתם רוצים שזה יחזור על עצמו עוד פעם — עוטפים את מה שעבד, וזה הופך לסקיל.
+      </div>
+      <div class="hs">→ דוגמה אמיתית בשקף הבא</div>
+    </div>
+
+    <div class="how-card focus">
+      <div class="hn">02</div>
+      <div class="hg">דרך 2 · מהמחשבה</div>
+      <div class="ht">תתאר — תייצר.</div>
+      <div class="hd">
+        מתארים <strong>במילים פשוטות</strong> מה הסקיל צריך לעשות — תוך כדי וידוא שכל ה-<strong>6 אלמנטים</strong> נמצאים:
+        <div class="elem-row">
+          <span class="elem-chip">Purpose</span>
+          <span class="elem-chip">Triggers</span>
+          <span class="elem-chip">Method</span>
+          <span class="elem-chip">Org Context</span>
+          <span class="elem-chip">Output</span>
+          <span class="elem-chip">MCP & Tools</span>
+        </div>
+      </div>
+      <div class="hs">→ הדרך שאני אוהב · אחריו דוגמה חיה</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 10 · BUILD METHOD 1 — תעשה תסכם · /feature-brief example ══ -->
+<style>
+section[data-label="איך-בונים"] .demo-layout{display:grid;grid-template-columns:300px 1fr;gap:24px;flex:1;margin:24px 0 18px;align-items:stretch;}
+section[data-label="איך-בונים"] .steps-rail{display:flex;flex-direction:column;gap:12px;}
+section[data-label="איך-בונים"] .step-mini{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;}
+section[data-label="איך-בונים"] .step-mini .smn{font-family:var(--mono);font-size:16px;color:var(--ink2);font-weight:700;display:inline-block;background:var(--inkd);padding:2px 9px;border-radius:5px;margin-bottom:6px;}
+section[data-label="איך-בונים"] .step-mini .smt{font-size:21px;font-weight:700;color:var(--w);}
+section[data-label="איך-בונים"] .step-mini .smd{font-size:16px;color:var(--w2);margin-top:4px;line-height:1.4;}
+section[data-label="איך-בונים"] .step-mini .smd code{font-family:var(--mono);background:var(--bg3);padding:1px 6px;border-radius:4px;color:var(--teal);font-size:.92em;}
+section[data-label="איך-בונים"] .cc-mock{background:#04040a;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;}
+section[data-label="איך-בונים"] .cc-chrome{background:#1a1a2e;padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);flex:0 0 auto;}
+section[data-label="איך-בונים"] .cc-chrome .dot{width:11px;height:11px;border-radius:50%;}
+section[data-label="איך-בונים"] .cc-chrome .dot.r{background:#ff5f56;}
+section[data-label="איך-בונים"] .cc-chrome .dot.y{background:#ffbd2e;}
+section[data-label="איך-בונים"] .cc-chrome .dot.g{background:#27c93f;}
+section[data-label="איך-בונים"] .cc-chrome .ttl{font-family:var(--mono);font-size:13px;color:var(--w3);margin-right:auto;}
+section[data-label="איך-בונים"] .cc-chrome .hint{font-family:var(--mono);font-size:13px;color:var(--teal);letter-spacing:.08em;opacity:.85;animation:fb_blink 1.4s infinite;}
+section[data-label="איך-בונים"] .cc-body{padding:18px 22px;font-family:var(--mono);font-size:16px;line-height:1.7;color:#c4c1b8;direction:ltr;text-align:left;white-space:pre-wrap;flex:1;overflow-y:auto;cursor:pointer;}
+section[data-label="איך-בונים"] .cc-body .pr{color:var(--ink2);}
+section[data-label="איך-בונים"] .cc-body .user-msg{color:#fff;font-weight:500;}
+section[data-label="איך-בונים"] .cc-body .tool{color:var(--teal);}
+section[data-label="איך-בונים"] .cc-body .out{color:var(--w2);}
+section[data-label="איך-בונים"] .cc-body .c{color:#4a4a5e;}
+section[data-label="איך-בונים"] .cc-body .file{color:var(--amber);}
+section[data-label="איך-בונים"] .cc-body .cur{background:var(--teal);color:#000;padding:0 3px;animation:fb_blink 1s infinite;}
+@keyframes fb_blink{50%{opacity:0;}}
+section[data-label="איך-בונים"] .method-quote{margin-top:8px;}
+</style>
+<section data-label="איך-בונים" class="s-method">
+  <div class="kicker">10 / דרך 1 · דוגמה: /feature-brief</div>
+  <h1 class="title-sm">לא <em>כותבים</em> סקיל. <em>בונים</em> אותו.</h1>
+  <div class="lede" style="max-width:1500px;font-size:28px;">
+    כתבתם brief לפיצ'ר × 2 עם קלוד באותו פורמט. אהבתם. <strong>תבקשו לסכם — והוא יוצר.</strong>
+  </div>
+
+  <div class="demo-layout">
+    <div class="steps-rail">
+      <div class="step-mini">
+        <span class="smn">01</span>
+        <div class="smt">תעשו</div>
+        <div class="smd">2 שיחות באותו פורמט.</div>
+      </div>
+      <div class="step-mini">
+        <span class="smn">02</span>
+        <div class="smt">תזהו דפוס</div>
+        <div class="smd">5 שדות זהים, אותו סדר.</div>
+      </div>
+      <div class="step-mini">
+        <span class="smn">03</span>
+        <div class="smt">תבקשו לסכם</div>
+        <div class="smd">"תסכם את זה לסקיל." קלוד יוצר SKILL.md.</div>
+      </div>
+      <div class="step-mini">
+        <span class="smn">04</span>
+        <div class="smt">תבדקו</div>
+        <div class="smd">בשיחה חדשה — <code>/feature-brief</code>.</div>
+      </div>
+    </div>
+
+    <div class="cc-mock">
+      <div class="cc-chrome">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="ttl">claude — building /feature-brief</span>
+        <span id="fb-hint" class="hint">▸ → המשך</span>
+      </div>
+      <div class="cc-body" id="fb-body"></div>
+    </div>
+  </div>
+
+  <div class="method-quote">
+    סקיל טוב לא <strong>נכתב</strong> — הוא <strong>מתגלה</strong>. <em>זו הכללה של דפוסים מעשיים שכבר עבדו לכם.</em>
+  </div>
+</section>
+<script>
+/* slide "איך-בונים" — /feature-brief discovery demo (click/arrow drives the conversation).
+ * Pass 1 (cmd) types the user msg → Pass 2 (exec) reveals Claude response.
+ * 3 exchanges × 2 clicks = 6 clicks total. Capture-phase pattern as the live REPL slide. */
+(function(){
+  var LABEL='איך-בונים', step=0, animating=false, skip=false;
+  var ops = [
+    { cmd: 'brief לפיצ\'ר חיפוש חכם', out: [
+      '<span class="tool">● Problem</span>:<span class="out"> משתמשים לא מוצאים מה שמחפשים</span>',
+      '<span class="tool">● Users</span>:<span class="out"> לא יודעים בדיוק מה לחפש</span>',
+      '<span class="tool">● Solution</span>:<span class="out"> חיפוש סמנטי + הצעות</span>',
+      '<span class="tool">● Metrics</span>:<span class="out"> % completed searches</span>',
+      '<span class="tool">● Risks</span>:<span class="out"> relevance ירודה → אמון</span>'
+    ]},
+    { cmd: 'onboarding redesign — אותו פורמט בדיוק', out: [
+      '<span class="tool">● Problem</span>:<span class="out"> 60% drop-off ב-step 3</span>',
+      '<span class="tool">● Users</span>:<span class="out"> משתמשים חדשים</span>',
+      '<span class="tool">● Solution</span>:<span class="out"> 3 שלבים במקום 5</span>',
+      '<span class="tool">● Metrics</span>:<span class="out"> completion rate</span>',
+      '<span class="tool">● Risks</span>:<span class="out"> פחות data ב-funnel</span>'
+    ]},
+    { cmd: 'תסכם את 2 השיחות לסקיל שאוכל לחזור על זה', out: [
+      '<span class="tool">●</span><span class="out"> זיהיתי דפוס: 5 שדות זהים, אותו סדר.</span>',
+      '<span class="tool">●</span><span class="out"> יוצר </span><span class="file">.claude/skills/feature-brief/SKILL.md</span>',
+      '',
+      '<span class="c">name: feature-brief</span>',
+      '<span class="c">description: One-pager PRD · Problem · Users · Solution · Metrics · Risks</span>',
+      '<span class="c">triggers: "brief לפיצ\'ר", "feature brief"</span>',
+      '',
+      '<span class="tool">✓</span><span class="out"> מוכן. בשיחה הבאה: </span><span class="file">/feature-brief &lt;name&gt;</span>'
+    ]}
+  ];
+  var MAX = ops.length * 2;
+  var body = document.getElementById('fb-body');
+  var hint = document.getElementById('fb-hint');
+
+  function buildState(n){
+    var lines = [], full = Math.floor(n/2), typing = (n % 2 === 1);
+    for (var k = 0; k < full; k++) {
+      var op = ops[k];
+      lines.push('<span class="pr">&gt;</span> <span class="user-msg">'+op.cmd+'</span>');
+      lines.push('');
+      for (var j = 0; j < op.out.length; j++) lines.push(op.out[j]);
+      lines.push('');
+    }
+    if (typing) {
+      lines.push('<span class="pr">&gt;</span> <span class="user-msg" id="fb-active">'+ops[full].cmd+'</span><span class="cur">█</span>');
+    } else if (full < ops.length) {
+      lines.push('<span class="pr">&gt;</span> <span class="user-msg" id="fb-active"></span><span class="cur">█</span>');
+    }
+    return lines.join('\n');
+  }
+  function syncHint(){ if(hint) hint.style.display = (step >= MAX) ? 'none' : ''; }
+  function scrollDown(){ if(body) body.scrollTop = body.scrollHeight; }
+  function render(n){ if(body) body.innerHTML = buildState(n); scrollDown(); syncHint(); }
+  function animateType(m){
+    var el = document.getElementById('fb-active'); if(!el) return;
+    var txt = ops[m].cmd, i = 0; animating = true; skip = false;
+    (function tick(){
+      if (skip) { el.textContent = txt; animating = false; skip = false; scrollDown(); return; }
+      el.textContent = txt.slice(0, i); scrollDown();
+      if (i < txt.length) { i++; setTimeout(tick, 28); }
+      else { animating = false; }
+    })();
+  }
+  function isActive(){
+    var d = document.querySelector('deck-stage'); if(!d) return false;
+    var c = d.children;
+    for (var i = 0; i < c.length; i++) {
+      if (c[i].tagName === 'SECTION' && c[i].getAttribute('data-label') === LABEL) {
+        return c[i].hasAttribute('data-deck-active');
+      }
+    }
+    return false;
+  }
+  function doNext(){
+    if (!isActive()) return false;
+    if (animating) { skip = true; return true; }
+    if (step >= MAX) return false;
+    step++;
+    if (step % 2 === 1) { render(step-1); animateType((step-1)/2); }
+    else { render(step); }
+    syncHint();
+    return true;
+  }
+  function doPrev(){
+    if (!isActive()) return false;
+    if (animating) { skip = true; return true; }
+    if (step <= 0) return false;
+    step--; render(step);
+    return true;
+  }
+  window.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!isActive()) return;
+    var k = e.key;
+    var isN = (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Spacebar');
+    var isP = (k === 'ArrowLeft' || k === 'PageUp');
+    if (!isN && !isP) return;
+    if ((isN ? doNext() : doPrev())) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  if (body) {
+    body.addEventListener('click', function(e){
+      if (!isActive()) return;
+      e.preventDefault(); e.stopPropagation();
+      doNext();
+    });
+  }
+  var deck = document.querySelector('deck-stage');
+  if (deck) {
+    deck.addEventListener('slidechange', function(e){
+      var d = e.detail || {};
+      if (d.slide && d.slide.getAttribute && d.slide.getAttribute('data-label') === LABEL) {
+        step = (typeof d.previousIndex === 'number' && d.previousIndex > d.index) ? MAX : 0;
+        render(step);
+      }
+    });
+  }
+  render(0);
+})();
+</script>
+
+<!-- ══ 10 · CATALOGS ══ -->
+<section data-label="6-אלמנטים">
+  <div class="eyebrow"><span class="n">+</span> המבנה שאני אוהב</div>
+  <h1 class="title-sm">WHAT GOES INTO EVERY SKILL I BUILD?</h1>
+  <div class="lede" style="margin-bottom:10px">שישה מרכיבים — המתכון מאחורי כל סקיל. <strong>לא חובה את כולם</strong>, אבל ככה אני בונה.</div>
+  <div class="wd-grid c3">
+    <div class="card"><div class="cn">01</div><div class="ct">Purpose</div><div class="cd">למה הסקיל קיים — המשימה האחת שלו.</div></div>
+    <div class="card"><div class="cn">02</div><div class="ct">Triggers</div><div class="cd">מתי קלוד יודע להשתמש בו — כללי ההפעלה ב-frontmatter.</div></div>
+    <div class="card"><div class="cn">03</div><div class="ct">Method</div><div class="cd">ה-frameworks והפלייבוקים שהוא מריץ.</div></div>
+    <div class="card"><div class="cn">04</div><div class="ct">Org Context</div><div class="cd">מה הוא יודע עלינו — design system, החלטות, קוד.</div></div>
+    <div class="card"><div class="cn">05</div><div class="ct">Output</div><div class="cd">מה הוא מייצר — מסכים, specs, דוחות.</div></div>
+    <div class="card"><div class="cn">06</div><div class="ct">MCP &amp; Tools</div><div class="cd">ידיים חיצוניות — Figma · JIRA · Slack.</div></div>
+  </div>
+</section>
+
+<!-- ══ /skill-creator full-screen demo — walkthrough through the 6 elements ══ -->
+<style>
+section.s-skill-creator{padding:0 !important;background:#050505;position:relative;overflow:hidden;}
+section.s-skill-creator .sc-frame{position:absolute;inset:0;background:#0a0a0a;display:flex;flex-direction:column;}
+section.s-skill-creator .sc-titlebar{background:rgba(255,255,255,0.02);padding:14px 24px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,0.04);flex:0 0 auto;}
+section.s-skill-creator .sc-dots{display:flex;gap:8px;}
+section.s-skill-creator .sc-dots span{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.12);}
+section.s-skill-creator .sc-title{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:16px;color:#888;direction:ltr;}
+section.s-skill-creator .sc-hint{font-family:'JetBrains Mono',monospace;font-size:14px;color:#00d4a0;opacity:.85;letter-spacing:.08em;animation:sc_blink 1.4s infinite;}
+section.s-skill-creator .sc-body{flex:1;overflow-y:auto;padding:60px 90px;font-family:'JetBrains Mono',monospace;font-size:28px;line-height:1.7;color:#c4c1b8;cursor:pointer;direction:ltr;text-align:left;white-space:pre-wrap;}
+section.s-skill-creator .sc-body .welcome{color:#ff7f50;font-weight:600;}
+section.s-skill-creator .sc-body .helpline{color:#888;}
+section.s-skill-creator .sc-body .pr{color:#6ba3f0;font-weight:700;}
+section.s-skill-creator .sc-body .cmd{color:#6ba3f0;font-weight:700;}
+section.s-skill-creator .sc-body .user-msg{color:#fff;font-weight:500;}
+section.s-skill-creator .sc-body .lbl{color:#fff;font-weight:600;}
+section.s-skill-creator .sc-body .note{color:#666;font-style:italic;font-size:.84em;}
+section.s-skill-creator .sc-body .ack{color:#66cc7f;font-weight:600;}
+section.s-skill-creator .sc-body .file{color:#ffb86c;}
+section.s-skill-creator .sc-body .cur{background:#c4c1b8;color:#000;padding:0 4px;animation:sc_blink 1s infinite;}
+@keyframes sc_blink{50%{opacity:0;}}
+section.s-skill-creator .sc-body::-webkit-scrollbar{width:8px;}
+section.s-skill-creator .sc-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:4px;}
+</style>
+<section data-label="דמו · /skill-creator" class="s-skill-creator">
+  <div class="sc-frame">
+    <div class="sc-titlebar">
+      <div class="sc-dots"><span></span><span></span><span></span></div>
+      <div class="sc-title">~/dashboard — claude code</div>
+      <div class="sc-hint" id="sc-hint">▸ →</div>
+    </div>
+    <div class="sc-body" id="sc-body"></div>
+  </div>
+</section>
+<script>
+/* slide "דמו · /skill-creator" — full-screen walkthrough.
+ * Click/arrow drives one exchange at a time (type → reveal). 8 exchanges × 2 = 16 clicks total.
+ * Body auto-scrolls so the latest line is always visible. */
+(function(){
+  var LABEL='דמו · /skill-creator', step=0, animating=false, skip=false;
+  var ops = [
+    { cmd: '/skill-creator', out: ["Let's create a skill. What should we call it?"] },
+    { cmd: 'product-manager', out: [
+      'Got it. <span class="lbl">What should this skill do?</span>',
+      '<span class="note">(Purpose — the one job it owns)</span>'
+    ] },
+    { cmd: 'Help PMs turn a feature idea into a structured PRD with acceptance criteria.', out: [
+      'Perfect. <span class="lbl">When should I auto-activate?</span>',
+      '<span class="note">(Triggers — kickoff phrases I should detect)</span>'
+    ] },
+    { cmd: '"spec a feature", "PRD for X", "write a brief"', out: [
+      'Got it. <span class="lbl">How should I work?</span>',
+      '<span class="note">(Method — the framework or playbook)</span>'
+    ] },
+    { cmd: 'ICED framework: Insight → Concept → Execution → Distribution', out: [
+      'Nice. <span class="lbl">What about us should I know?</span>',
+      '<span class="note">(Org Context — files I read first)</span>'
+    ] },
+    { cmd: 'CLAUDE.md, design-system tokens, past PRDs in /docs/prd/', out: [
+      'Got it. <span class="lbl">And what should you produce?</span>',
+      '<span class="note">(Output — the deliverable format)</span>'
+    ] },
+    { cmd: 'Markdown PRD: Problem · Users · Solution · Metrics · Risks · Acceptance', out: [
+      'Last one — <span class="lbl">any external tools to connect?</span>',
+      '<span class="note">(MCP & Tools — Notion, GitHub, Figma…)</span>'
+    ] },
+    { cmd: 'Notion MCP for syncing PRDs to wiki', out: [
+      '',
+      '<span class="ack">✓ Created </span><span class="file">.claude/skills/product-manager/SKILL.md</span>',
+      '',
+      'Triggers: "spec a feature", "PRD for X", "write a brief"',
+      'Try it: type "spec a feature for dark mode" in a new chat.'
+    ] }
+  ];
+  var MAX = ops.length * 2;
+  var body = document.getElementById('sc-body');
+  var hint = document.getElementById('sc-hint');
+
+  function clsFor(cmd){ return cmd.charAt(0) === '/' ? 'cmd' : 'user-msg'; }
+
+  function buildState(n){
+    var lines = [
+      '<span class="welcome">* Welcome to Claude Code · v2.0</span>',
+      '  <span class="helpline">Type / for commands. Esc to interrupt.</span>',
+      ''
+    ];
+    var full = Math.floor(n/2), typing = (n % 2 === 1);
+    for (var k = 0; k < full; k++) {
+      var op = ops[k];
+      lines.push('<span class="pr">&gt;</span> <span class="'+clsFor(op.cmd)+'">'+op.cmd+'</span>');
+      for (var j = 0; j < op.out.length; j++) lines.push('  '+op.out[j]);
+      lines.push('');
+    }
+    if (typing) {
+      var op2 = ops[full];
+      lines.push('<span class="pr">&gt;</span> <span class="'+clsFor(op2.cmd)+'" id="sc-active">'+op2.cmd+'</span><span class="cur">█</span>');
+    } else if (full < ops.length) {
+      lines.push('<span class="pr">&gt;</span> <span class="'+clsFor(ops[full].cmd)+'" id="sc-active"></span><span class="cur">█</span>');
+    }
+    return lines.join('\n');
+  }
+
+  function syncHint(){ if(hint) hint.style.display = (step >= MAX) ? 'none' : ''; }
+  function scrollDown(){ if(body) body.scrollTop = body.scrollHeight; }
+  function render(n){ if(body) body.innerHTML = buildState(n); scrollDown(); syncHint(); }
+  function animateType(m){
+    var el = document.getElementById('sc-active'); if(!el) return;
+    var txt = ops[m].cmd, i = 0; animating = true; skip = false;
+    (function tick(){
+      if (skip) { el.textContent = txt; animating = false; skip = false; scrollDown(); return; }
+      el.textContent = txt.slice(0, i); scrollDown();
+      if (i < txt.length) { i++; setTimeout(tick, 22); }
+      else { animating = false; }
+    })();
+  }
+  function isActive(){
+    var d = document.querySelector('deck-stage'); if(!d) return false;
+    var c = d.children;
+    for (var i = 0; i < c.length; i++) {
+      if (c[i].tagName === 'SECTION' && c[i].getAttribute('data-label') === LABEL) {
+        return c[i].hasAttribute('data-deck-active');
+      }
+    }
+    return false;
+  }
+  function doNext(){
+    if (!isActive()) return false;
+    if (animating) { skip = true; return true; }
+    if (step >= MAX) return false;
+    step++;
+    if (step % 2 === 1) { render(step-1); animateType((step-1)/2); }
+    else { render(step); }
+    syncHint();
+    return true;
+  }
+  function doPrev(){
+    if (!isActive()) return false;
+    if (animating) { skip = true; return true; }
+    if (step <= 0) return false;
+    step--; render(step);
+    return true;
+  }
+  window.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!isActive()) return;
+    var k = e.key;
+    var isN = (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Spacebar');
+    var isP = (k === 'ArrowLeft' || k === 'PageUp');
+    if (!isN && !isP) return;
+    if ((isN ? doNext() : doPrev())) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  if (body) {
+    body.addEventListener('click', function(e){
+      if (!isActive()) return;
+      e.preventDefault(); e.stopPropagation();
+      doNext();
+    });
+  }
+  var deck = document.querySelector('deck-stage');
+  if (deck) {
+    deck.addEventListener('slidechange', function(e){
+      var d = e.detail || {};
+      if (d.slide && d.slide.getAttribute && d.slide.getAttribute('data-label') === LABEL) {
+        step = (typeof d.previousIndex === 'number' && d.previousIndex > d.index) ? MAX : 0;
+        render(step);
+      }
+    });
+  }
+  render(0);
+})();
+</script>
+
+<section data-label="קטלוגים" class="s-catalogs">
+  <div class="kicker">11 / מאיפה מורידים סקילים מוכנים</div>
+  <h1 class="title-sm">שלושה <em>קטלוגים</em> שכדאי להכיר.</h1>
+
+  <div class="cat-grid">
+    <div class="cat-card c1">
+      <div class="cn">01 · גלובלי</div>
+      <div class="cname">skills.sh</div>
+      <div class="curl">skills.sh</div>
+      <div class="cd">האתר שאני הכי אוהב. דירוג בקהילה לכל סקיל, תיאור ברור, וקטגוריות נוחות.</div>
+      <div class="ctag">מובחרים · מדורגים</div>
+    </div>
+    <div class="cat-card c2">
+      <div class="cn">02 · GitHub</div>
+      <div class="cname">Awesome Claude Skills</div>
+      <div class="curl">github.com/.../awesome-claude-skills</div>
+      <div class="cd">רשימה קהילתית מאורגנת ב-GitHub. הכי גדולה, הכי מתעדכנת, פתוחה לתרומות.</div>
+      <div class="ctag">קהילה · פתוח</div>
+    </div>
+    <div class="cat-card c3">
+      <div class="cn">03 · ישראל</div>
+      <div class="cname">Skills IL</div>
+      <div class="curl">skills-il.com</div>
+      <div class="cd">הקטלוג הישראלי. מעל 160 סקילים מותאמים בעברית, רובם רלוונטיים לשוק המקומי.</div>
+      <div class="ctag">עברית · ישראלי</div>
+    </div>
+  </div>
+
+  <div class="notebar">
+    <span class="nbk">חשוב</span>
+    <span>הקטלוגים אלה מקור מצוין לאינספירציה — אבל לפני שמתקינים סקיל מבחוץ, <strong>קוראים את ה-SKILL.md שלו.</strong> (נחזור לזה עוד שתי שקפים.)</span>
+  </div>
+</section>
+
+<!-- ══ 11 · PLATFORMS ══ -->
+<!-- ══ 12 · SCOPE — project-level vs user-level ══ -->
+<style>
+section[data-label="scope · איפה גר"] .scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;margin-top:24px;align-items:stretch;}
+section[data-label="scope · איפה גר"] .scope-card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:40px 38px;display:flex;flex-direction:column;gap:18px;}
+section[data-label="scope · איפה גר"] .scope-card.project{border-color:rgba(148,136,255,0.32);}
+section[data-label="scope · איפה גר"] .scope-card.global{border-color:rgba(0,212,160,0.32);}
+section[data-label="scope · איפה גר"] .scope-label{font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.12em;text-transform:uppercase;font-weight:600;}
+section[data-label="scope · איפה גר"] .scope-card.project .scope-label{color:var(--ink2);}
+section[data-label="scope · איפה גר"] .scope-card.global .scope-label{color:var(--teal);}
+section[data-label="scope · איפה גר"] .scope-title{font-size:46px;font-weight:800;line-height:1.05;color:var(--w);letter-spacing:-.02em;}
+section[data-label="scope · איפה גר"] .scope-path{font-family:var(--mono);font-size:22px;background:var(--bg3);padding:12px 18px;border-radius:10px;direction:ltr;text-align:left;color:var(--w);border:1px solid var(--line);}
+section[data-label="scope · איפה גר"] .scope-card.project .scope-path{color:var(--ink2);border-color:rgba(148,136,255,0.2);}
+section[data-label="scope · איפה גר"] .scope-card.global .scope-path{color:var(--teal);border-color:rgba(0,212,160,0.2);}
+section[data-label="scope · איפה גר"] .scope-desc{font-size:23px;line-height:1.5;color:var(--w2);font-weight:300;}
+section[data-label="scope · איפה גר"] .scope-desc strong{color:var(--w);font-weight:500;}
+section[data-label="scope · איפה גר"] .scope-desc code{font-family:var(--mono);background:var(--bg3);padding:1px 7px;border-radius:4px;color:var(--teal);font-size:.86em;border:1px solid var(--line);}
+section[data-label="scope · איפה גר"] .scope-when{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:14px;align-items:flex-start;}
+section[data-label="scope · איפה גר"] .scope-when-k{font-family:var(--mono);font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);white-space:nowrap;padding-top:3px;}
+section[data-label="scope · איפה גר"] .scope-when-t{font-size:21px;color:var(--w);line-height:1.4;}
+section[data-label="scope · איפה גר"] .scope-when-t strong{color:var(--w);font-weight:600;}
+</style>
+<section data-label="scope · איפה גר" class="s-scope">
+  <div class="kicker">12 / איפה הסקיל גר?</div>
+  <h1 class="title-sm">פרויקט אחד — או <em>כל המחשב.</em></h1>
+  <div class="lede" style="max-width:1500px;">
+    אנחנו מריצים את Claude Code בטרמינל — אז יש <strong>שני מקומות</strong> שהסקיל יכול לגור בהם.
+    הבחירה משנה <strong>מתי הוא נדלק.</strong>
+  </div>
+
+  <div class="scope-grid">
+    <div class="scope-card project">
+      <div class="scope-label">01 · PROJECT-LEVEL</div>
+      <div class="scope-title">סקיל לפרויקט</div>
+      <div class="scope-path">&lt;project&gt;/.claude/skills/NAME/</div>
+      <div class="scope-desc">
+        חי בתוך תיקיית הפרויקט. <strong>נדלק רק כשמריצים <code>claude</code> משם.</strong>
+        נכנס ל-git — כל הצוות מקבל את הסקיל אוטומטית.
+      </div>
+      <div class="scope-when">
+        <span class="scope-when-k">מתי</span>
+        <span class="scope-when-t">סקילים <strong>ספציפיים לקודבייס</strong> — ה-design system הזה, conventions של הצוות, תהליכי בדיקה ייחודיים לפרויקט.</span>
+      </div>
+    </div>
+
+    <div class="scope-card global">
+      <div class="scope-label">02 · USER-LEVEL · GLOBAL</div>
+      <div class="scope-title">סקיל גלובלי</div>
+      <div class="scope-path">~/.claude/skills/NAME/</div>
+      <div class="scope-desc">
+        חי בתיקיית הבית של המשתמש. <strong>נדלק בכל פרויקט</strong> שתפתחו ב-Claude Code.
+        אישי לכם — לא נוסע עם הקוד, לא לצוות.
+      </div>
+      <div class="scope-when">
+        <span class="scope-when-k">מתי</span>
+        <span class="scope-when-t">סקילים <strong>אישיים שמשתמשים בכל מקום</strong> — feature-brief, ideation, workshop-proposal, ה-style האישי שלכם.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 15 · CLOSING ══ -->
+<section data-label="סיכום" class="s-close">
+  <h1>סקיל הוא ההבדל בין AI ש<em>עונה</em><br>ל-AI ש<em>עובד בשבילכם.</em></h1>
+  <div class="cl-lede">שלושה צעדים שתעשו — כבר השבוע.</div>
+
+  <div class="cl-steps">
+    <div class="cl-step">
+      <div class="cs-n">01</div>
+      <div class="cs-t">זהו משימה</div>
+      <div class="cs-d">משימה שעשיתם 3+ פעמים ברבעון האחרון. microcopy, תיקון קופי, empty states.</div>
+    </div>
+    <div class="cl-step">
+      <div class="cs-n">02</div>
+      <div class="cs-t">תעשו, ואז סכמו</div>
+      <div class="cs-d">בצעו אותה עם קלוד פעמיים. תבקשו: "סכם את זה ל-SKILL.md".</div>
+    </div>
+    <div class="cl-step">
+      <div class="cs-n">03</div>
+      <div class="cs-t">העלו ובדקו</div>
+      <div class="cs-d">zip → Claude.ai → שלושה prompts לבדיקה. שתפו עם הצוות.</div>
+    </div>
+  </div>
+</section>
+
+</deck-stage>
+
+<!-- ══════════ TWEAKS PANEL ══════════ -->
+<div id="tweaks" style="display:none;position:fixed;bottom:24px;left:24px;z-index:2147483200;background:rgba(14,14,26,.96);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px 20px;backdrop-filter:blur(20px);font-family:var(--sans);color:#f2efe9;min-width:280px;box-shadow:0 20px 60px rgba(0,0,0,.5);">
+  <div style="font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9488ff;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+    <span>Tweaks</span>
+    <span style="color:#5a5a6e;">Design AI</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a8a59a;">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a6e;">Accent</span>
+      <select id="tw-accent" style="background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:8px 10px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+        <option value="indigo">Indigo (default)</option>
+        <option value="teal">Teal</option>
+        <option value="amber">Amber</option>
+        <option value="coral">Coral</option>
+      </select>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a8a59a;">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a6e;">Background</span>
+      <select id="tw-bg" style="background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:8px 10px;border-radius:8px;font-family:var(--mono);font-size:12px;">
+        <option value="dark">Dark (default)</option>
+        <option value="ink">Deep Ink</option>
+        <option value="paper">Light Paper</option>
+      </select>
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f2efe9;">
+      <span>Kicker numbers</span>
+      <input id="tw-kickers" type="checkbox" checked style="width:38px;height:22px;appearance:none;background:#1e1e36;border-radius:12px;position:relative;cursor:pointer;transition:background .2s;">
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#f2efe9;">
+      <span>Presenter name</span>
+      <input id="tw-name" type="text" value="דניאל בוארון" style="width:140px;background:#11111f;border:1px solid rgba(255,255,255,.12);color:#f2efe9;padding:6px 10px;border-radius:6px;font-size:12px;text-align:right;">
+    </label>
+  </div>
+</div>
+
+<script>
+(function(){
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "accent": "indigo",
+    "background": "dark",
+    "showKickers": true,
+    "presenterName": "דניאל בוארון"
+  }/*EDITMODE-END*/;
+
+  const state = {...TWEAK_DEFAULTS};
+  const panel = document.getElementById('tweaks');
+  const accentSel = document.getElementById('tw-accent');
+  const bgSel = document.getElementById('tw-bg');
+  const kickersEl = document.getElementById('tw-kickers');
+  const nameEl = document.getElementById('tw-name');
+
+  function apply(){
+    document.body.setAttribute('data-accent', state.accent);
+    document.body.setAttribute('data-bg', state.background);
+    document.body.setAttribute('data-hide-kickers', state.showKickers ? '0' : '1');
+    document.querySelectorAll('[data-presenter-name]').forEach(el => el.textContent = state.presenterName);
+    const coverMeta = document.querySelector('.s-cover .meta span:first-child');
+    if(coverMeta) coverMeta.textContent = state.presenterName;
+  }
+
+  function sync(){
+    accentSel.value = state.accent;
+    bgSel.value = state.background;
+    kickersEl.checked = state.showKickers;
+    nameEl.value = state.presenterName;
+  }
+
+  function persist(edits){
+    try{ window.parent.postMessage({type:'__edit_mode_set_keys', edits}, '*'); }catch(e){}
+  }
+
+  accentSel.addEventListener('change', e => { state.accent = e.target.value; apply(); persist({accent: state.accent}); });
+  bgSel.addEventListener('change', e => { state.background = e.target.value; apply(); persist({background: state.background}); });
+  kickersEl.addEventListener('change', e => { state.showKickers = e.target.checked; apply(); persist({showKickers: state.showKickers}); });
+  nameEl.addEventListener('input', e => { state.presenterName = e.target.value; apply(); persist({presenterName: state.presenterName}); });
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if(d.type === '__activate_edit_mode'){ panel.style.display = 'block'; }
+    else if(d.type === '__deactivate_edit_mode'){ panel.style.display = 'none'; }
+  });
+
+  sync();
+  apply();
+
+  try{ window.parent.postMessage({type:'__edit_mode_available'}, '*'); }catch(e){}
+})();
+</script>
+
+<script src="workshop-bridge.js"></script>
+</body>
+</html>

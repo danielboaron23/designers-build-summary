@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop · Plugins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<link rel="stylesheet" href="workshop-deck.css">
+<script src="deck-stage.js"></script>
+<style>
+.pl-code{background:#04040a;border:1px solid var(--line);border-radius:16px;padding:30px 36px;font-family:var(--mono);font-size:24px;line-height:1.85;color:#c4c1b8;direction:ltr;text-align:left;align-self:stretch;margin-top:8px;}
+.pl-code .pr{color:var(--teal);}
+.pl-code .cmd{color:#fff;}
+.pl-code .arg{color:var(--amber);}
+.pl-code .c{color:#4a4a5e;}
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <section class="cover" data-label="פרק · Plugins">
+    <div class="brand"><span class="orb"></span><span>Claude Code · Workshop</span></div>
+    <div class="sec-tag">הרחבת Claude Code · 3 / 3</div>
+    <div class="kicker">פרק · Plugins</div>
+    <h1 class="hero">Plugins<em>.</em></h1>
+    <div class="cover-lede">חבילה אחת שאורזת ביחד <strong>פקודות, סקילים, שרתי MCP ו-hooks</strong> — מתקינים בשורה אחת, וכל הצוות מקבל בדיוק אותו setup.</div>
+  </section>
+
+  <section data-label="מה יש בתוך plugin">
+    <div class="eyebrow">מה זה</div>
+    <h1 class="title-sm">Plugin = <em>חבילה אחת.</em></h1>
+    <div class="lede">במקום להתקין כל דבר בנפרד — plugin אורז את הכל יחד, ומפעיל אוטומטית כשמדליקים אותו.</div>
+    <div class="wd-grid c2">
+      <div class="card">
+        <div class="cn">COMMANDS</div>
+        <div class="ct">slash commands</div>
+        <div class="cd">הקיצורים שראינו — <code>/audit</code> וחבריו — מגיעים מוכנים בתוך החבילה.</div>
+      </div>
+      <div class="card teal">
+        <div class="cn">SKILLS</div>
+        <div class="ct">סקילים</div>
+        <div class="cd">ידע והנחיות ש-Claude טוען לבד כשרלוונטי — בלי להעתיק קבצים ידנית.</div>
+      </div>
+      <div class="card amber">
+        <div class="cn">MCP</div>
+        <div class="ct">שרתי MCP</div>
+        <div class="cd">החיבורים לכלים החיצוניים — נדלקים אוטומטית כשה-plugin פעיל.</div>
+      </div>
+      <div class="card coral">
+        <div class="cn">HOOKS</div>
+        <div class="ct">אוטומציות</div>
+        <div class="cd">פעולות שרצות אוטומטית — למשל לפני commit או אחרי עריכה.</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-label="איך מתקינים">
+    <div class="eyebrow">איך מתקינים</div>
+    <h1 class="title-sm">שתי פקודות. <em>וזהו.</em></h1>
+    <div class="steps">
+      <div class="step"><div class="sn">01</div><div class="sb"><div class="st">מוסיפים marketplace</div><div class="sd">פעם אחת — מצביעים על קטלוג ה-plugins (למשל הרשמי של Anthropic).</div></div></div>
+      <div class="step"><div class="sn">02</div><div class="sb"><div class="st">מתקינים את ה-plugin</div><div class="sd">בשם, מתוך אותו marketplace. הכל נדלק יחד — פקודות, סקילים, MCP.</div></div></div>
+    </div>
+    <div class="pl-code"><span class="c"># בתוך Claude Code:</span>
+<span class="pr">/plugin</span> <span class="cmd">marketplace add</span> <span class="arg">anthropics/claude-plugins-official</span>
+<span class="pr">/plugin</span> <span class="cmd">install</span> <span class="arg">mcp-server-dev@claude-plugins-official</span></div>
+  </section>
+
+  <section data-label="למה זה חשוב">
+    <div class="eyebrow">למה אכפת לכם</div>
+    <h1 class="title-sm">התקנה אחת — <em>כל הצוות מסונכרן.</em></h1>
+    <div class="wd-grid c3">
+      <div class="card">
+        <div class="cn">01</div>
+        <div class="ct">חבילה אחת</div>
+        <div class="cd">לא צריך להתקין ולהגדיר כל חלק בנפרד — הכל ארוז יחד.</div>
+      </div>
+      <div class="card teal">
+        <div class="cn">02</div>
+        <div class="ct">אפס הגדרה</div>
+        <div class="cd">מותקן → עובד. ה-MCP וה-skills נדלקים לבד.</div>
+      </div>
+      <div class="card amber">
+        <div class="cn">03</div>
+        <div class="ct">צוות עקבי</div>
+        <div class="cd">כולם מתקינים את אותו plugin — וכולם מקבלים בדיוק אותם כלים.</div>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+<script src="workshop-bridge.js"></script>
+</body>
+</html>

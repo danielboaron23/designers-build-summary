@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop · להרחיב את Claude Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<script src="deck-stage.js"></script>
+<style>
+  /* Center the single slide vertically + horizontally */
+  deck-stage section.ext-section{
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+  }
+
+  /* Kicker — workshop convention */
+  .ext-kicker{
+    font-family:var(--mono);
+    font-size:26px;font-weight:500;
+    color:var(--ink2);
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    display:flex;align-items:center;gap:16px;
+    margin-bottom:96px;
+  }
+  .ext-kicker::before{
+    content:"";
+    width:56px;height:2px;
+    background:var(--ink);
+  }
+
+  /* Horizontal row: Skills / MCP / Plugins */
+  .ext-row{
+    display:flex;
+    align-items:baseline;
+    gap:32px;
+    direction:ltr;
+    font-family:var(--sans);
+    font-weight:900;
+    line-height:1;
+    letter-spacing:-.025em;
+    cursor:pointer;
+    user-select:none;
+  }
+  .ext-item{
+    font-size:120px;
+    color:var(--w);
+    transition:opacity .55s ease;
+    display:inline-block;
+  }
+  .ext-sep{
+    font-size:100px;
+    font-weight:300;
+    color:var(--w3);
+  }
+
+  /* On click anywhere on the section: dim MCP + Plugins
+   * so the focus collapses onto Skills (the next section) */
+  .ext-section.dimmed .ext-mcp,
+  .ext-section.dimmed .ext-plugins{
+    opacity:.22;
+  }
+
+  /* Subtle hint, fades after the click */
+  .ext-hint{
+    margin-top:88px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--w3);
+    letter-spacing:.1em;
+    opacity:.65;
+    transition:opacity .35s ease;
+  }
+  .ext-section.dimmed .ext-hint{opacity:0;}
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <section data-label="פרק · להרחיב את Claude Code" class="ext-section">
+    <div class="ext-kicker">איך לעבוד טוב יותר עם Claude Code</div>
+    <div class="ext-row">
+      <span class="ext-item ext-skills">Skills</span>
+      <span class="ext-sep">/</span>
+      <span class="ext-item ext-mcp">MCP</span>
+      <span class="ext-sep">/</span>
+      <span class="ext-item ext-plugins">Plugins</span>
+    </div>
+    <div class="ext-hint">▸ לחצו, ואז → להמשך</div>
+  </section>
+
+</deck-stage>
+<script>
+/* Click anywhere on the section toggles "dimmed":
+ * MCP + Plugins fade to a faint state, focus collapses onto Skills.
+ * Standard arrow-key nav still advances to the next section (Skills). */
+(function(){
+  var sec = document.querySelector('section.ext-section');
+  if (!sec) return;
+  sec.addEventListener('click', function(){ sec.classList.toggle('dimmed'); });
+})();
+</script>
+<script src="workshop-bridge.js"></script>
+</body>
+</html>

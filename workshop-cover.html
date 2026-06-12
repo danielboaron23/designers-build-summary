@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designers Build · סיכום סדנה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck-style.css">
+<script src="deck-stage.js"></script>
+<style>
+  /* ── cover ── */
+  .cov-section{justify-content:center;align-items:flex-start;}
+  .cov-title{
+    font-size:172px;font-weight:900;line-height:.94;letter-spacing:-.035em;
+    color:var(--w);direction:ltr;text-align:left;
+  }
+  .cov-title em{font-style:normal;color:var(--ink2);}
+  .cov-sub{
+    margin-top:56px;font-size:36px;font-weight:300;line-height:1.5;color:var(--w2);max-width:1200px;
+  }
+  .cov-sub strong{color:var(--w);font-weight:600;}
+  .cov-meta{
+    margin-top:72px;display:flex;gap:18px;align-items:center;
+    font-family:var(--mono);font-size:22px;color:var(--w3);letter-spacing:.1em;text-transform:uppercase;
+  }
+  .cov-meta .dot{width:7px;height:7px;border-radius:50%;background:var(--ink);box-shadow:0 0 12px var(--ink);}
+
+  /* ── six elements ── */
+  .six-section{justify-content:center;}
+  .six-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:14px;
+  }
+  .six-card{
+    background:var(--bg2);border:1px solid var(--line);border-radius:20px;
+    padding:40px 38px;display:flex;flex-direction:column;gap:16px;min-height:240px;
+  }
+  .six-card .num{font-family:var(--mono);font-size:20px;color:var(--w3);letter-spacing:.1em;}
+  .six-card .ttl{font-size:42px;font-weight:800;letter-spacing:-.015em;color:var(--w);direction:ltr;text-align:right;}
+  .six-card .dv{width:44px;height:2px;background:var(--ink);}
+  .six-card .dsc{font-size:24px;font-weight:300;line-height:1.5;color:var(--w2);}
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <section data-label="שער · Designers Build" class="cov-section">
+    <div class="kicker">Claude Code for Designers</div>
+    <h1 class="cov-title">Designers<br><em>Build</em></h1>
+    <div class="cov-sub">
+      <strong>גרסת הסיכום של הסדנה</strong> — כל מה שעברנו, מסודר לחזרה בקצב שלכם:
+      הטרמינל, Claude Code, עבודה מול פיתוח, Skills · MCP · Plugins, ותהליכי design ↔ code.
+    </div>
+    <div class="cov-meta"><span class="dot"></span><span>Design AI · Daniel Boaron</span></div>
+    <div class="footer"><span>Workshop Summary</span><span>← ניווט עם החצים</span></div>
+  </section>
+
+  <section data-label="6 האלמנטים של כל סקיל" class="six-section">
+    <div class="kicker">מה נכנס לכל סקיל שאני בונה</div>
+    <h1 class="title-sm">6 האלמנטים <em>של כל Skill</em></h1>
+    <div class="six-grid">
+      <div class="six-card">
+        <div class="num">01</div>
+        <div class="ttl">Purpose</div>
+        <div class="dv"></div>
+        <div class="dsc">למה הסקיל קיים — המשימה האחת שלו.</div>
+      </div>
+      <div class="six-card">
+        <div class="num">02</div>
+        <div class="ttl">Triggers</div>
+        <div class="dv"></div>
+        <div class="dsc">מתי קלוד יודע להפעיל אותו — חוקי ההפעלה ב-frontmatter של SKILL.md.</div>
+      </div>
+      <div class="six-card">
+        <div class="num">03</div>
+        <div class="ttl">Method</div>
+        <div class="dv"></div>
+        <div class="dsc">המתודולוגיות שהוא עוקב אחריהן — פריימוורקים, פלייבוקים, שיטות עבודה.</div>
+      </div>
+      <div class="six-card">
+        <div class="num">04</div>
+        <div class="ttl">Org Context</div>
+        <div class="dv"></div>
+        <div class="dsc">מה הוא יודע עלינו — OKRs, החלטות, קוד, מוצר.</div>
+      </div>
+      <div class="six-card">
+        <div class="num">05</div>
+        <div class="ttl">Output</div>
+        <div class="dv"></div>
+        <div class="dsc">מה הוא מייצר — PRDs, ספקים, החלטות, בריפים.</div>
+      </div>
+      <div class="six-card">
+        <div class="num">06</div>
+        <div class="ttl">MCP &amp; Tools</div>
+        <div class="dv"></div>
+        <div class="dsc">הכלים החיצוניים שהוא מחובר אליהם — Figma, Slack, Jira ועוד.</div>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+<script src="workshop-bridge.js"></script>
+</body>
+</html>
